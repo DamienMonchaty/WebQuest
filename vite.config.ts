@@ -11,8 +11,12 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			// Site 100 % statique (SPA) : s'héberge n'importe où (GitHub Pages, Netlify, un simple serveur…)
-			adapter: adapter({ fallback: 'index.html' })
+			// Site 100 % statique : s'héberge n'importe où (GitHub Pages, Netlify, un simple serveur…)
+			adapter: adapter({ fallback: 'index.html' }),
+			// Sur GitHub Pages le site vit dans un sous-dossier (/nom-du-depot) : BASE_PATH est fourni par la CI
+			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` },
+			// Routage par « # » : aucune page 404 possible sur un hébergement statique
+			router: { type: 'hash' }
 		})
 	]
 });

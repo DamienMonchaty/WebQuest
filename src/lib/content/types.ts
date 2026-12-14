@@ -50,6 +50,8 @@ export type Lesson = {
 	title: string;
 	emoji: string;
 	minutes: number;
+	/** 1 = facile, 2 = moyen, 3 = bonus (plus dur) */
+	difficulty?: 1 | 2 | 3;
 	intro: string;
 	sections: Section[];
 	quiz?: Quiz;

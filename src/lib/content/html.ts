@@ -10,6 +10,7 @@ export const htmlModule: Module = {
 	lessons: [
 		{
 			id: 'premiers-pas',
+			difficulty: 1,
 			title: 'C’est quoi le HTML ?',
 			emoji: '👋',
 			minutes: 5,
@@ -56,6 +57,7 @@ Le texte entre les deux, c’est le **contenu**.`,
 		},
 		{
 			id: 'titres-textes',
+			difficulty: 1,
 			title: 'Titres et textes',
 			emoji: '✍️',
 			minutes: 8,
@@ -103,7 +105,98 @@ En général, il n’y a **qu’un seul** \`<h1>\` par page, puis des \`<h2>\` p
 			}
 		},
 		{
+			id: 'mise-en-forme',
+			title: 'Du texte qui claque',
+			emoji: '🖍️',
+			minutes: 6,
+			difficulty: 1,
+			intro: 'Surligner, barrer, écrire en tout petit… Le HTML a plein de petites balises rigolotes pour le texte.',
+			sections: [
+				{
+					title: 'Les petites balises du texte',
+					text: `- \`<mark>\` = **surligné** comme au fluo
+- \`<del>\` = barré (on a changé d’avis !)
+- \`<small>\` = écrit en petit
+- \`<sup>\` = en haut, en petit (pour « 1er », « 2e »…)
+- \`<sub>\` = en bas, en petit (pour le 2 de H2O)`,
+					example: {
+						html: '<p>Le <mark>contrôle de maths</mark> est demain !</p>\n<p>Prix : <del>60 €</del> 45 € 🔥</p>\n<p>Je suis arrivé 1<sup>er</sup> à la course.</p>\n<p>L’eau, c’est H<sub>2</sub>O.</p>\n<p><small>Petit texte en bas de page</small></p>'
+					}
+				}
+			],
+			quiz: {
+				question: 'Quelle balise surligne un texte comme au fluo ?',
+				options: ['<strong>', '<mark>', '<fluo>', '<em>'],
+				answer: 1,
+				explain: '<mark> surligne le texte en jaune (on pourra changer la couleur en CSS).'
+			},
+			exercise: {
+				instructions:
+					'Fais une **pub** pour un jeu en promo : surligne le nom du jeu avec `<mark>`, barre l’ancien prix avec `<del>`, et écris le « er » de « 1er » en haut avec `<sup>`.',
+				mode: 'html',
+				starterHtml: '<h1>🎮 SUPER PROMO</h1>\n<p>Le jeu Super Kart est à 30 € au lieu de 50 € !</p>\n<p>Le 1er arrivé gagne un cadeau.</p>\n',
+				checks: [
+					{ label: 'Un texte surligné avec <mark>', test: (c) => hasText(c, 'mark') },
+					{ label: 'Un ancien prix barré avec <del>', test: (c) => hasText(c, 'del') },
+					{ label: 'Un « er » écrit en haut avec <sup>', test: (c) => hasText(c, 'sup') }
+				],
+				hints: ['Entoure le nom du jeu : <mark>Super Kart</mark>', 'Pour le prix : <del>50 €</del> et pour « 1er » : 1<sup>er</sup>'],
+				solutionHtml: '<h1>🎮 SUPER PROMO</h1>\n<p>Le jeu <mark>Super Kart</mark> est à 30 € au lieu de <del>50 €</del> !</p>\n<p>Le 1<sup>er</sup> arrivé gagne un cadeau.</p>\n'
+			}
+		},
+		{
+			id: 'emojis-commentaires',
+			title: 'Emojis et commentaires',
+			emoji: '😎',
+			minutes: 5,
+			difficulty: 1,
+			intro: 'Bonne nouvelle : tu peux mettre des **emojis** directement dans ton HTML ! Et laisser des notes secrètes dans ton code.',
+			sections: [
+				{
+					title: 'Les emojis',
+					text: `Copie-colle un emoji ou utilise le raccourci de ton ordi :
+- sur Windows : touche **Windows + .** (point)
+- sur Mac : **Ctrl + Cmd + Espace**`,
+					example: { html: '<h1>🍕 Mon menu préféré 🍔</h1>\n<p>Pizza 🍕, burger 🍔 et glace 🍦 !</p>' }
+				},
+				{
+					title: 'Les commentaires',
+					text: `Un **commentaire** s’écrit entre \`<!--\` et \`-->\`. Il est **invisible** sur la page : c’est une note pour toi (ou pour les autres développeurs).`,
+					example: { html: '<!-- Ceci est un commentaire, il ne s’affiche pas ! -->\n<p>Ce texte, lui, s’affiche.</p>\n<!-- TODO : ajouter une image ici -->' }
+				},
+				{
+					title: 'Les caractères spéciaux',
+					text: `Comment écrire \`<\` sans que le navigateur croie que c’est une balise ? On utilise un **code** :
+- \`&lt;\` donne <   et   \`&gt;\` donne >
+- \`&copy;\` donne ©
+- \`&hearts;\` donne ♥`,
+					example: { html: '<p>3 &lt; 5 et 10 &gt; 2</p>\n<p>&copy; 2026 Mon site &hearts;</p>' }
+				}
+			],
+			quiz: {
+				question: 'Que fait <!-- Bonjour --> sur la page ?',
+				options: ['Il affiche « Bonjour »', 'Il n’affiche rien', 'Il affiche une erreur', 'Il met Bonjour en gras'],
+				answer: 1,
+				explain: 'C’est un commentaire : il reste dans le code mais n’apparaît pas sur la page.'
+			},
+			exercise: {
+				instructions:
+					'Écris ta bio façon réseau social : un `<h1>` avec ton pseudo, un paragraphe avec **au moins 3 emojis**, un **commentaire** caché dans le code, et le symbole **©** en bas (avec `&copy;`).',
+				mode: 'html',
+				starterHtml: '',
+				checks: [
+					{ label: 'Un titre <h1> avec ton pseudo', test: (c) => hasText(c, 'h1') },
+					{ label: 'Au moins 3 emojis', test: (c) => (c.doc.body.textContent?.match(/\p{Extended_Pictographic}/gu) ?? []).length >= 3 },
+					{ label: 'Un commentaire <!-- ... -->', test: (c) => src(c.html, /<!--[\s\S]*?-->/) },
+					{ label: 'Le symbole ©', test: (c) => (c.doc.body.textContent ?? '').includes('©') }
+				],
+				hints: ['Un paragraphe avec des emojis : <p>Fan de foot ⚽, de musique 🎧 et de chats 🐱</p>', 'Le commentaire : <!-- ma bio --> et le copyright : <p>&copy; 2026</p>'],
+				solutionHtml: '<!-- Ma bio de stagiaire -->\n<h1>Lina_42</h1>\n<p>Fan de foot ⚽, de musique 🎧 et de chats 🐱</p>\n<p><small>&copy; 2026 Lina</small></p>\n'
+			}
+		},
+		{
 			id: 'listes',
+			difficulty: 1,
 			title: 'Les listes',
 			emoji: '📋',
 			minutes: 7,
@@ -146,6 +239,7 @@ En général, il n’y a **qu’un seul** \`<h1>\` par page, puis des \`<h2>\` p
 		},
 		{
 			id: 'liens',
+			difficulty: 1,
 			title: 'Les liens',
 			emoji: '🔗',
 			minutes: 6,
@@ -190,6 +284,7 @@ Un attribut, c’est une info en plus qu’on écrit **dans la balise ouvrante**
 		},
 		{
 			id: 'images',
+			difficulty: 1,
 			title: 'Les images',
 			emoji: '🖼️',
 			minutes: 6,
@@ -230,7 +325,48 @@ Un attribut, c’est une info en plus qu’on écrit **dans la balise ouvrante**
 			}
 		},
 		{
+			id: 'images-cliquables',
+			title: 'Images cliquables et légendes',
+			emoji: '🖱️',
+			minutes: 6,
+			difficulty: 1,
+			intro: 'On combine ce que tu sais déjà : une image **dans** un lien, ça fait une image cliquable !',
+			sections: [
+				{
+					title: 'Une image dans un lien',
+					text: `Mets la balise \`<img>\` **entre** \`<a>\` et \`</a>\` : toute l’image devient cliquable.`,
+					example: { html: '<a href="https://fr.wikipedia.org/wiki/Lion" target="_blank">\n  <img src="https://picsum.photos/id/1074/250/160" alt="Un lion" width="250">\n</a>\n<p>👆 Clique sur l’image</p>' }
+				},
+				{
+					title: 'Une légende avec <figure>',
+					text: `\`<figure>\` regroupe une image et sa **légende** \`<figcaption>\`, comme dans un magazine.`,
+					example: { html: '<figure>\n  <img src="https://picsum.photos/id/237/250/160" alt="Un chiot" width="250">\n  <figcaption>Mon chien, Pixel 🐶</figcaption>\n</figure>' }
+				}
+			],
+			quiz: {
+				question: 'Comment rendre une image cliquable ?',
+				options: ['<img href="...">', 'Mettre <img> dans <a>', '<img click="yes">', 'Mettre <a> dans <img>'],
+				answer: 1,
+				explain: 'On met l’image à l’intérieur du lien : <a href="..."><img ...></a>.'
+			},
+			exercise: {
+				instructions:
+					'Crée une **image cliquable** (une `<img>` dans un `<a>` avec un `href`), puis une autre image avec une **légende** grâce à `<figure>` et `<figcaption>`.',
+				mode: 'html',
+				starterHtml: '<h2>Mes photos</h2>\n',
+				checks: [
+					{ label: 'Une image à l’intérieur d’un lien <a href="...">', test: (c) => has(c, 'a[href] img') },
+					{ label: 'Une <figure> avec une image', test: (c) => has(c, 'figure img') },
+					{ label: 'Une légende <figcaption> avec du texte', test: (c) => hasText(c, 'figure figcaption') },
+					{ label: 'Toutes les images ont un alt', test: (c) => qa(c, 'img').length > 0 && qa(c, 'img').every((i) => (i.getAttribute('alt') ?? '').trim()) }
+				],
+				hints: ['<a href="https://www.google.com"><img src="https://picsum.photos/200" alt="Photo"></a>', '<figure>\n  <img src="…" alt="…">\n  <figcaption>Ma légende</figcaption>\n</figure>'],
+				solutionHtml: '<h2>Mes photos</h2>\n<a href="https://picsum.photos" target="_blank">\n  <img src="https://picsum.photos/id/1084/250/160" alt="Des morses">\n</a>\n\n<figure>\n  <img src="https://picsum.photos/id/1080/250/160" alt="Des fraises">\n  <figcaption>Mon goûter préféré 🍓</figcaption>\n</figure>\n'
+			}
+		},
+		{
 			id: 'structure',
+			difficulty: 2,
 			title: 'La structure d’une page',
 			emoji: '🏗️',
 			minutes: 8,
@@ -279,6 +415,7 @@ Astuce : dans l’éditeur, la touche **Tab** décale la ligne.`
 		},
 		{
 			id: 'tableaux',
+			difficulty: 2,
 			title: 'Les tableaux',
 			emoji: '📊',
 			minutes: 8,
@@ -323,6 +460,7 @@ Ajoute l’attribut \`border="1"\` pour voir les bordures (on fera plus joli en 
 		},
 		{
 			id: 'formulaires',
+			difficulty: 2,
 			title: 'Les formulaires',
 			emoji: '📝',
 			minutes: 8,
@@ -372,6 +510,7 @@ Ajoute l’attribut \`border="1"\` pour voir les bordures (on fera plus joli en 
 		},
 		{
 			id: 'semantique',
+			difficulty: 2,
 			title: 'Ranger sa page',
 			emoji: '🧱',
 			minutes: 7,

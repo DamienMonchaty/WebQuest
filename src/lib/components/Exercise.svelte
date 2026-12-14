@@ -69,6 +69,7 @@
 	}
 
 	function useSolution() {
+		progress.useHint(id);
 		html = ex.solutionHtml;
 		css = ex.solutionCss ?? '';
 		showSolution = false;

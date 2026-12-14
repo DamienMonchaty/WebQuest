@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { modules, lessonKey, totalLessons } from '#lib/content/index.ts';
 	import { progress, AVATARS, LEVELS } from '#lib/progress.svelte.ts';
+	import { badges } from '#lib/badges.ts';
 
 	let nameInput = $state('');
 
@@ -12,19 +14,8 @@
 		return null;
 	});
 
-	const moduleDone = (id: string) => {
-		const m = modules.find((x) => x.id === id)!;
-		return m.lessons.every((l) => progress.done[lessonKey(m, l)]);
-	};
-
-	const badges = $derived([
-		{ emoji: '👣', name: 'Premiers pas', desc: 'Réussir une première mission', ok: doneCount >= 1 },
-		{ emoji: '🧠', name: 'Cerveau', desc: 'Réussir 5 quiz', ok: Object.keys(progress.quiz).length >= 5 },
-		{ emoji: '🦴', name: 'Pro du HTML', desc: 'Finir le module HTML', ok: moduleDone('html') },
-		{ emoji: '🎨', name: 'Artiste CSS', desc: 'Finir le module CSS', ok: moduleDone('css') },
-		{ emoji: '🏆', name: 'Créateur·rice', desc: 'Finir le projet final', ok: moduleDone('projet') },
-		{ emoji: '🦸', name: 'Sans filet', desc: '5 missions sans indice', ok: Object.keys(progress.done).filter((k) => !progress.hintsUsed[k]).length >= 5 }
-	]);
+	
+	const badgeList = $derived(badges(progress));
 
 	function start() {
 		if (!nameInput.trim()) return;
@@ -87,7 +78,7 @@
 				</div>
 				{#if next}
 					<div class="card-actions mt-2">
-						<a href="/cours/{next.m.id}/{next.l.id}" class="btn btn-lg bg-base-100 text-base-content border-none">
+						<a href={resolve('/cours/[module]/[lecon]', { module: next.m.id, lecon: next.l.id })} class="btn btn-lg bg-base-100 text-base-content border-none">
 							{doneCount === 0 ? '▶ Commencer' : '▶ Continuer'} : {next.l.emoji} {next.l.title}
 						</a>
 					</div>
@@ -112,7 +103,7 @@
 	<section class="grid gap-4 md:grid-cols-3">
 		{#each modules as m}
 			{@const done = m.lessons.filter((l) => progress.done[lessonKey(m, l)]).length}
-			<a href="/cours/{m.id}" class="card bg-base-100 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+			<a href={resolve('/cours/[module]', { module: m.id })} class="card bg-base-100 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
 				<div class="card-body">
 					<div class="text-5xl">{m.emoji}</div>
 					<h3 class="card-title">{m.title}</h3>
@@ -134,8 +125,8 @@
 	</section>
 
 	<h2 class="mt-8 mb-3 text-2xl font-bold">🏅 Tes badges</h2>
-	<section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-		{#each badges as b}
+	<section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+		{#each badgeList as b}
 			<div class="card bg-base-100 text-center shadow-sm" class:opacity-40={!b.ok} class:grayscale={!b.ok}>
 				<div class="card-body items-center p-4">
 					<div class="text-4xl">{b.ok ? b.emoji : '🔒'}</div>

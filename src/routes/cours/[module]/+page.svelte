@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { modules, lessonKey } from '#lib/content/index.ts';
 	import { progress } from '#lib/progress.svelte.ts';
@@ -7,11 +8,11 @@
 </script>
 
 {#if !mod}
-	<div class="alert alert-error">Ce module n’existe pas. <a class="link" href="/">Retour à l’accueil</a></div>
+	<div class="alert alert-error">Ce module n’existe pas. <a class="link" href={resolve('/')}>Retour à l’accueil</a></div>
 {:else}
 	<div class="breadcrumbs text-sm">
 		<ul>
-			<li><a href="/">Accueil</a></li>
+			<li><a href={resolve('/')}>Accueil</a></li>
 			<li>{mod.title}</li>
 		</ul>
 	</div>
@@ -30,12 +31,12 @@
 				{#if i > 0}<hr class:bg-success={ok} />{/if}
 				<div class="timeline-middle text-2xl">{ok ? '✅' : '⚪'}</div>
 				<a
-					href="/cours/{mod.id}/{l.id}"
+					href={resolve('/cours/[module]/[lecon]', { module: mod.id, lecon: l.id })}
 					class="card mb-6 w-full bg-base-100 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg {i % 2 === 0 ? 'timeline-start md:text-end' : 'timeline-end'}"
 				>
 					<div class="card-body p-4">
 						<h2 class="text-xl font-bold">{l.emoji} {i + 1}. {l.title}</h2>
-						<p class="text-sm opacity-70">⏱️ ~{l.minutes} min · ⭐ {l.exercise.xp ?? 50} XP</p>
+						<p class="text-sm opacity-70">⏱️ ~{l.minutes} min · {['', '⭐ Facile', '⭐⭐ Moyen', '🌶️ Bonus'][l.difficulty ?? 1]} · +{l.exercise.xp ?? 50} XP</p>
 					</div>
 				</a>
 				{#if i < mod.lessons.length - 1}<hr class:bg-success={ok} />{/if}

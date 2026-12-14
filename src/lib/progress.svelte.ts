@@ -12,15 +12,16 @@ type Saved = {
 	drafts: Record<string, Draft>;
 	playground: Draft | null;
 	theme: string;
+	badgesSeen: Record<string, true>;
 };
 
 export const LEVELS = [
 	{ xp: 0, name: 'Petit poussin', emoji: '🐣' },
-	{ xp: 100, name: 'Apprenti·e codeur·se', emoji: '🛠️' },
-	{ xp: 250, name: 'Codeur·se en herbe', emoji: '🌱' },
-	{ xp: 450, name: 'Ninja du HTML', emoji: '🥷' },
-	{ xp: 700, name: 'Magicien·ne du CSS', emoji: '🪄' },
-	{ xp: 1000, name: 'Légende du Web', emoji: '🏆' }
+	{ xp: 150, name: 'Apprenti·e codeur·se', emoji: '🛠️' },
+	{ xp: 400, name: 'Codeur·se en herbe', emoji: '🌱' },
+	{ xp: 700, name: 'Ninja du HTML', emoji: '🥷' },
+	{ xp: 1000, name: 'Magicien·ne du CSS', emoji: '🪄' },
+	{ xp: 1400, name: 'Légende du Web', emoji: '🏆' }
 ];
 
 export const AVATARS = ['🦊', '🐱', '🐼', '🦄', '🐸', '🐙', '🤖', '👾', '🐲', '🦖', '🐧', '🦁'];
@@ -35,6 +36,7 @@ class Progress {
 	drafts = $state<Record<string, Draft>>({});
 	playground = $state<Draft | null>(null);
 	theme = $state('cupcake');
+	badgesSeen = $state<Record<string, true>>({});
 
 	level = $derived.by(() => {
 		let i = 0;
@@ -60,6 +62,7 @@ class Progress {
 				this.drafts = s.drafts ?? {};
 				this.playground = s.playground ?? null;
 				this.theme = s.theme ?? 'cupcake';
+				this.badgesSeen = s.badgesSeen ?? {};
 			}
 		} catch {
 			/* données corrompues : on repart de zéro */
@@ -76,7 +79,8 @@ class Progress {
 			hintsUsed: this.hintsUsed,
 			drafts: this.drafts,
 			playground: this.playground,
-			theme: this.theme
+			theme: this.theme,
+			badgesSeen: this.badgesSeen
 		};
 		localStorage.setItem(KEY, JSON.stringify(s));
 	}
@@ -123,6 +127,7 @@ class Progress {
 		this.hintsUsed = {};
 		this.drafts = {};
 		this.playground = null;
+		this.badgesSeen = {};
 	}
 }
 

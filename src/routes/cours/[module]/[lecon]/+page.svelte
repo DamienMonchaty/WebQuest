@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { findLesson, nextLesson, previousLesson, lessonKey } from '#lib/content/index.ts';
 	import { progress } from '#lib/progress.svelte.ts';
@@ -15,14 +16,14 @@
 </script>
 
 {#if !found}
-	<div class="alert alert-error">Cette leçon n’existe pas. <a class="link" href="/">Retour à l’accueil</a></div>
+	<div class="alert alert-error">Cette leçon n’existe pas. <a class="link" href={resolve('/')}>Retour à l’accueil</a></div>
 {:else}
 	{@const { mod, lesson, index } = found}
 	{#key key}
 		<div class="breadcrumbs text-sm">
 			<ul>
-				<li><a href="/">Accueil</a></li>
-				<li><a href="/cours/{mod.id}">{mod.emoji} {mod.title}</a></li>
+				<li><a href={resolve('/')}>Accueil</a></li>
+				<li><a href={resolve('/cours/[module]', { module: mod.id })}>{mod.emoji} {mod.title}</a></li>
 				<li>Leçon {index + 1}</li>
 			</ul>
 		</div>
@@ -33,7 +34,7 @@
 				<h1 class="text-4xl font-bold">{lesson.title}</h1>
 				{#if done}<span class="badge badge-success badge-lg">✅ Terminée</span>{/if}
 			</div>
-			<p class="mt-1 text-sm opacity-70">⏱️ ~{lesson.minutes} min · Leçon {index + 1}/{mod.lessons.length}</p>
+			<p class="mt-1 text-sm opacity-70">⏱️ ~{lesson.minutes} min · {['', '⭐ Facile', '⭐⭐ Moyen', '🌶️ Bonus'][lesson.difficulty ?? 1]} · Leçon {index + 1}/{mod.lessons.length}</p>
 			<div class="lesson-text mt-4 text-lg">{@html md(lesson.intro)}</div>
 		</header>
 
@@ -56,14 +57,14 @@
 
 			<nav class="flex flex-wrap justify-between gap-2 pt-4">
 				{#if prev}
-					<a class="btn btn-ghost" href="/cours/{prev.mod.id}/{prev.lesson.id}">← {prev.lesson.title}</a>
+					<a class="btn btn-ghost" href={resolve('/cours/[module]/[lecon]', { module: prev.mod.id, lecon: prev.lesson.id })}>← {prev.lesson.title}</a>
 				{:else}<span></span>{/if}
 				{#if next}
-					<a class="btn" class:btn-primary={done} href="/cours/{next.mod.id}/{next.lesson.id}">
+					<a class="btn" class:btn-primary={done} href={resolve('/cours/[module]/[lecon]', { module: next.mod.id, lecon: next.lesson.id })}>
 						{next.lesson.emoji} {next.lesson.title} →
 					</a>
 				{:else}
-					<a class="btn btn-accent" href="/">🏆 Retour à l’accueil</a>
+					<a class="btn btn-accent" href={resolve('/')}>🏆 Retour à l’accueil</a>
 				{/if}
 			</nav>
 		</div>

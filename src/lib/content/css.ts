@@ -19,6 +19,7 @@ export const cssModule: Module = {
 	lessons: [
 		{
 			id: 'premiers-pas',
+			difficulty: 1,
 			title: 'C’est quoi le CSS ?',
 			emoji: '💅',
 			minutes: 6,
@@ -64,6 +65,7 @@ Clique sur l’onglet **CSS** de l’exemple pour voir le code.`,
 		},
 		{
 			id: 'couleurs',
+			difficulty: 1,
 			title: 'Les couleurs',
 			emoji: '🌈',
 			minutes: 7,
@@ -112,6 +114,7 @@ Astuce : mets \`background-color\` sur \`body\` pour colorer toute la page.`,
 		},
 		{
 			id: 'texte',
+			difficulty: 1,
 			title: 'Styliser le texte',
 			emoji: '🔤',
 			minutes: 7,
@@ -138,22 +141,185 @@ Astuce : mets \`background-color\` sur \`body\` pour colorer toute la page.`,
 			},
 			exercise: {
 				instructions:
-					'Fais une affiche de film : le titre `h1` doit être **centré** et faire **au moins 40px**, et le paragraphe `p` doit avoir une **autre police** (`font-family`).',
+					'Fais une affiche de film : le titre `h1` doit être **centré** et faire **au moins 40px**, et le paragraphe `p` doit être **en majuscules** (`text-transform`).',
 				mode: 'css',
 				starterHtml: '<h1>L’Attaque des Pizzas Géantes</h1>\n<p>Bientôt au cinéma… si tu oses.</p>\n',
 				starterCss: '',
 				checks: [
 					{ label: 'Le h1 est centré', test: (c) => style(c, 'h1', 'text-align') === 'center' },
 					{ label: 'Le h1 fait au moins 40px', test: (c) => px(style(c, 'h1', 'font-size')) >= 40 },
-					{ label: 'Le p a une autre police (font-family)', test: (c) => !style(c, 'p', 'font-family').startsWith('system-ui') }
+					{ label: 'Le p est en majuscules', test: (c) => style(c, 'p', 'text-transform') === 'uppercase' }
 				],
-				hints: ['h1 { text-align: center; font-size: 48px; }', 'p { font-family: cursive; }'],
+				hints: ['h1 { text-align: center; font-size: 48px; }', 'p { text-transform: uppercase; }'],
 				solutionHtml: '<h1>L’Attaque des Pizzas Géantes</h1>\n<p>Bientôt au cinéma… si tu oses.</p>\n',
-				solutionCss: 'h1 {\n  text-align: center;\n  font-size: 48px;\n}\n\np {\n  font-family: cursive;\n  text-align: center;\n}\n'
+				solutionCss: 'h1 {\n  text-align: center;\n  font-size: 48px;\n}\n\np {\n  text-transform: uppercase;\n  text-align: center;\n}\n'
+			}
+		},
+		{
+			id: 'polices',
+			title: 'Les polices',
+			emoji: '🔠',
+			minutes: 7,
+			difficulty: 1,
+			intro: 'La police (la forme des lettres), ça change TOUT : une page de jeu d’horreur ne ressemble pas à une page de pâtisserie !',
+			sections: [
+				{
+					title: 'font-family',
+					text: `\`font-family\` choisit la police. Quelques polices présentes sur presque tous les ordis :
+- \`Arial\`, \`Verdana\` : simples et lisibles
+- \`Georgia\`, \`'Times New Roman'\` : style journal
+- \`'Courier New'\`, \`monospace\` : style machine à écrire / code
+- \`'Comic Sans MS'\`, \`cursive\` : style BD
+- \`Impact\` : gros et épais
+Si le nom contient des espaces, on le met **entre guillemets**.`,
+					example: {
+						html: '<h1>Bienvenue au manoir</h1>\n<p class="a">Arial</p>\n<p class="b">Georgia</p>\n<p class="c">Courier New</p>\n<p class="d">Comic Sans MS</p>\n<p class="e">Impact</p>',
+						css: 'h1 { font-family: Impact; color: darkred; }\n.a { font-family: Arial; }\n.b { font-family: Georgia; }\n.c { font-family: \'Courier New\'; }\n.d { font-family: \'Comic Sans MS\'; }\n.e { font-family: Impact; }'
+					}
+				},
+				{
+					title: 'Des polices de pro avec Google Fonts',
+					text: `Sur [fonts.google.com](https://fonts.google.com) il y a plus de 1 500 polices gratuites ! On en charge une avec \`@import\` tout en haut du CSS, puis on l’utilise avec \`font-family\`.
+Essaie de remplacer **Bangers** par **Pacifico**, **Press Start 2P** ou **Creepster** (et pareil dans l’URL, avec des + à la place des espaces).`,
+					example: {
+						html: '<h1>BOOM ! POW !</h1>\n<p>Le super-héros arrive…</p>',
+						css: "@import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');\n\nh1 {\n  font-family: 'Bangers', cursive;\n  font-size: 60px;\n  color: crimson;\n  letter-spacing: 3px;\n}"
+					}
+				},
+				{
+					title: 'Gras, italique, espacement',
+					text: `- \`font-weight: bold;\` met en gras
+- \`font-style: italic;\` met en italique
+- \`letter-spacing: 5px;\` espace les lettres`
+				}
+			],
+			quiz: {
+				question: 'Quand faut-il mettre le nom d’une police entre guillemets ?',
+				options: ['Jamais', 'Toujours', 'Quand il contient des espaces', 'Quand il est en anglais'],
+				answer: 2,
+				explain: "Par exemple font-family: 'Comic Sans MS'; car le nom contient des espaces."
+			},
+			exercise: {
+				instructions:
+					'Crée l’affiche d’un **concert** : le `h1` et le `p` doivent avoir chacun une police (`font-family`), **différentes** l’une de l’autre. Bonus : essaie une police Google Fonts !',
+				mode: 'css',
+				starterHtml: '<h1>🎸 Rock Festival</h1>\n<p>Samedi 20h • Entrée gratuite</p>\n',
+				starterCss: '',
+				checks: [
+					{ label: 'Le h1 a une police choisie', test: (c) => !style(c, 'h1', 'font-family').startsWith('system-ui') },
+					{ label: 'Le p a une police choisie', test: (c) => !style(c, 'p', 'font-family').startsWith('system-ui') },
+					{ label: 'Les deux polices sont différentes', test: (c) => style(c, 'h1', 'font-family') !== style(c, 'p', 'font-family') }
+				],
+				hints: ['h1 { font-family: Impact; }', "p { font-family: 'Courier New'; }"],
+				solutionHtml: '<h1>🎸 Rock Festival</h1>\n<p>Samedi 20h • Entrée gratuite</p>\n',
+				solutionCss: "h1 {\n  font-family: Impact;\n  font-size: 50px;\n}\n\np {\n  font-family: 'Courier New';\n}\n"
+			}
+		},
+		{
+			id: 'images-css',
+			title: 'Styliser les images',
+			emoji: '📸',
+			minutes: 7,
+			difficulty: 1,
+			intro: 'Les images aussi peuvent être stylisées en CSS : taille, cadre, coins arrondis… et même des **filtres** comme sur Insta !',
+			sections: [
+				{
+					title: 'Taille et cadre',
+					text: `- \`width: 200px;\` fixe la largeur (la hauteur suit toute seule)
+- \`border: 5px solid white;\` ajoute un cadre
+- \`border-radius: 15px;\` arrondit les coins`,
+					example: {
+						html: '<img class="photo" src="https://picsum.photos/id/1025/400/300" alt="Un carlin">',
+						css: 'body {\n  background-color: #eee;\n}\n\n.photo {\n  width: 220px;\n  border: 6px solid white;\n  border-radius: 15px;\n}'
+					}
+				},
+				{
+					title: 'Les filtres',
+					text: `\`filter\` applique un effet :
+- \`grayscale(100%)\` : noir et blanc
+- \`sepia(100%)\` : photo ancienne
+- \`blur(3px)\` : flou
+- \`brightness(150%)\` : plus lumineux
+- \`hue-rotate(90deg)\` : change les couleurs 🌈`,
+					example: {
+						html: '<img class="a" src="https://picsum.photos/id/1080/200/150" alt="Fraises">\n<img class="b" src="https://picsum.photos/id/1080/200/150" alt="Fraises">\n<img class="c" src="https://picsum.photos/id/1080/200/150" alt="Fraises">',
+						css: 'img { width: 150px; }\n.a { filter: grayscale(100%); }\n.b { filter: sepia(100%); }\n.c { filter: hue-rotate(120deg); }'
+					}
+				}
+			],
+			quiz: {
+				question: 'Quel filtre met une image en noir et blanc ?',
+				options: ['blur(100%)', 'grayscale(100%)', 'black-white', 'color: gray'],
+				answer: 1,
+				explain: 'filter: grayscale(100%); retire toutes les couleurs.'
+			},
+			exercise: {
+				instructions:
+					'Fais un **cadre photo** : l’image `.photo` doit faire **250px de large maximum**, avoir une **bordure** et des **coins arrondis**. Bonus : ajoute un filtre !',
+				mode: 'css',
+				starterHtml: '<h2>Photo de vacances 🏖️</h2>\n<img class="photo" src="https://picsum.photos/id/1043/600/400" alt="Paysage de montagne">\n',
+				starterCss: '.photo {\n  \n}\n',
+				checks: [
+					{ label: 'L’image fait 250px de large maximum', test: (c) => { const w = px(style(c, '.photo', 'width')); return w > 0 && w <= 250; } },
+					{ label: 'L’image a une bordure', test: (c) => px(style(c, '.photo', 'border-top-width')) > 0 && style(c, '.photo', 'border-top-style') !== 'none' },
+					{ label: 'L’image a des coins arrondis', test: (c) => px(style(c, '.photo', 'border-top-left-radius')) > 0 || style(c, '.photo', 'border-top-left-radius').includes('%') }
+				],
+				hints: ['.photo { width: 250px; }', 'Ajoute border: 5px solid gold; et border-radius: 20px;'],
+				solutionHtml: '<h2>Photo de vacances 🏖️</h2>\n<img class="photo" src="https://picsum.photos/id/1043/600/400" alt="Paysage de montagne">\n',
+				solutionCss: '.photo {\n  width: 250px;\n  border: 5px solid gold;\n  border-radius: 20px;\n  filter: sepia(60%);\n}\n'
+			}
+		},
+		{
+			id: 'fonds',
+			title: 'Fonds et dégradés',
+			emoji: '🌅',
+			minutes: 6,
+			difficulty: 1,
+			intro: 'Un fond uni, c’est bien. Un **dégradé** ou une **image de fond**, c’est encore mieux !',
+			sections: [
+				{
+					title: 'Les dégradés',
+					text: `\`background: linear-gradient(couleur1, couleur2);\` fait un dégradé de haut en bas.
+On peut choisir la direction (\`to right\`, \`45deg\`…) et mettre autant de couleurs qu’on veut.`,
+					example: {
+						html: '<h1>Coucher de soleil</h1>',
+						css: 'body {\n  background: linear-gradient(to bottom, #ff7e5f, #feb47b, #ffde59);\n  min-height: 200px;\n}\n\nh1 {\n  color: white;\n  text-align: center;\n}'
+					}
+				},
+				{
+					title: 'Une image en fond',
+					text: `\`background-image: url(...)\` met une image derrière le contenu. Ajoute \`background-size: cover;\` pour qu’elle remplisse tout l’espace.`,
+					example: {
+						html: '<div class="banniere">\n  <h1>Aventure 🏔️</h1>\n</div>',
+						css: ".banniere {\n  background-image: url('https://picsum.photos/id/1036/800/300');\n  background-size: cover;\n  padding: 60px 20px;\n  text-align: center;\n  color: white;\n}"
+					}
+				}
+			],
+			quiz: {
+				question: 'Que fait linear-gradient(red, blue) ?',
+				options: ['Un fond rouge', 'Un fond qui passe du rouge au bleu', 'Un texte violet', 'Une bordure rouge et bleue'],
+				answer: 1,
+				explain: 'linear-gradient crée un dégradé qui passe progressivement d’une couleur à l’autre.'
+			},
+			exercise: {
+				instructions:
+					'Fais l’écran d’accueil d’un jeu : mets un **dégradé** en fond de la page (`body`), et un titre `h1` **coloré** et **centré**.',
+				mode: 'css',
+				starterHtml: '<h1>🕹️ PIXEL QUEST</h1>\n<p>Appuie sur Start</p>\n',
+				starterCss: 'body {\n  min-height: 250px;\n}\n',
+				checks: [
+					{ label: 'Le body a un dégradé (linear-gradient)', test: (c) => style(c, 'body', 'background-image').includes('gradient') },
+					{ label: 'Le h1 a une couleur', test: (c) => colored(c, 'h1') },
+					{ label: 'Le h1 est centré', test: (c) => style(c, 'h1', 'text-align') === 'center' }
+				],
+				hints: ['body { background: linear-gradient(purple, black); }', 'h1 { color: yellow; text-align: center; }'],
+				solutionHtml: '<h1>🕹️ PIXEL QUEST</h1>\n<p>Appuie sur Start</p>\n',
+				solutionCss: 'body {\n  min-height: 250px;\n  background: linear-gradient(purple, black);\n  color: white;\n  text-align: center;\n}\n\nh1 {\n  color: yellow;\n  text-align: center;\n}\n'
 			}
 		},
 		{
 			id: 'classes',
+			difficulty: 2,
 			title: 'Classes et id',
 			emoji: '🏷️',
 			minutes: 8,
@@ -200,7 +366,56 @@ Plusieurs éléments peuvent avoir la même classe.`,
 			}
 		},
 		{
+			id: 'liens-listes',
+			title: 'Liens et listes stylés',
+			emoji: '💫',
+			minutes: 6,
+			difficulty: 2,
+			intro: 'Les liens bleus soulignés et les puces noires, c’est un peu 1995… On va les relooker !',
+			sections: [
+				{
+					title: 'Relooker les liens',
+					text: `- \`text-decoration: none;\` enlève le soulignement
+- \`color\` change leur couleur (par défaut ils sont bleus)`,
+					example: {
+						html: '<a href="#">Lien normal</a><br>\n<a class="joli" href="#">Lien relooké</a>',
+						css: '.joli {\n  color: hotpink;\n  text-decoration: none;\n  font-weight: bold;\n}'
+					}
+				},
+				{
+					title: 'Changer les puces',
+					text: `\`list-style-type\` change les puces : \`square\` (carré), \`circle\` (rond vide), \`none\` (rien), ou même un emoji avec \`'⭐ '\` !`,
+					example: {
+						html: '<ul class="a"><li>Carré</li><li>Carré</li></ul>\n<ul class="b"><li>Étoile</li><li>Étoile</li></ul>',
+						css: ".a { list-style-type: square; }\n.b { list-style-type: '⭐ '; }"
+					}
+				}
+			],
+			quiz: {
+				question: 'Comment enlever le soulignement d’un lien ?',
+				options: ['underline: no;', 'text-decoration: none;', 'link-style: none;', 'border: none;'],
+				answer: 1,
+				explain: 'text-decoration: none; retire le soulignement.'
+			},
+			exercise: {
+				instructions:
+					'Relooke la liste de tes chaînes préférées : change les **puces** de la liste (`list-style-type`), et pour les liens `a` : enlève le **soulignement** et change leur **couleur**.',
+				mode: 'css',
+				starterHtml: '<h2>Mes chaînes préférées</h2>\n<ul>\n  <li><a href="#">Chaîne de jeux vidéo</a></li>\n  <li><a href="#">Chaîne de dessin</a></li>\n  <li><a href="#">Chaîne de sciences</a></li>\n</ul>\n',
+				starterCss: '',
+				checks: [
+					{ label: 'Les puces ont changé', test: (c) => style(c, 'ul', 'list-style-type') !== 'disc' },
+					{ label: 'Les liens ne sont plus soulignés', test: (c) => !style(c, 'a', 'text-decoration-line').includes('underline') },
+					{ label: 'Les liens ont une nouvelle couleur', test: (c) => !['rgb(0, 0, 238)', 'rgb(0, 0, 0)'].includes(style(c, 'a', 'color')) }
+				],
+				hints: ["ul { list-style-type: '🔥 '; }", 'a { color: purple; text-decoration: none; }'],
+				solutionHtml: '<h2>Mes chaînes préférées</h2>\n<ul>\n  <li><a href="#">Chaîne de jeux vidéo</a></li>\n  <li><a href="#">Chaîne de dessin</a></li>\n  <li><a href="#">Chaîne de sciences</a></li>\n</ul>\n',
+				solutionCss: "ul {\n  list-style-type: '🔥 ';\n}\n\na {\n  color: purple;\n  text-decoration: none;\n  font-weight: bold;\n}\n"
+			}
+		},
+		{
 			id: 'boites',
+			difficulty: 2,
 			title: 'Le modèle de boîte',
 			emoji: '📦',
 			minutes: 9,
@@ -248,6 +463,7 @@ Joue avec les valeurs pour bien voir la différence !`,
 		},
 		{
 			id: 'arrondis-ombres',
+			difficulty: 2,
 			title: 'Coins arrondis et ombres',
 			emoji: '✨',
 			minutes: 7,
@@ -295,53 +511,8 @@ Joue avec les valeurs pour bien voir la différence !`,
 			}
 		},
 		{
-			id: 'flexbox',
-			title: 'Mise en page avec Flexbox',
-			emoji: '🧲',
-			minutes: 10,
-			intro: 'Mettre des éléments **côte à côte**, les centrer, les espacer… Flexbox est LA technique des pros.',
-			sections: [
-				{
-					title: 'display: flex',
-					text: `On met \`display: flex;\` sur le **parent** (la boîte qui contient les autres). Ses enfants se mettent alors **en ligne** !
-- \`gap\` : l’espace entre les enfants
-- \`justify-content\` : comment les répartir (\`center\`, \`space-between\`, \`space-around\`…)
-- \`align-items: center\` : les centrer verticalement`,
-					example: {
-						html: '<div class="rangee">\n  <div class="item">🍎</div>\n  <div class="item">🍌</div>\n  <div class="item">🍇</div>\n</div>',
-						css: '.rangee {\n  display: flex;\n  gap: 10px;\n  justify-content: center;\n  background-color: #eee;\n  padding: 10px;\n}\n\n.item {\n  font-size: 40px;\n  background-color: white;\n  padding: 10px;\n  border-radius: 10px;\n}'
-					}
-				},
-				{
-					title: 'En colonne ou en ligne ?',
-					text: `\`flex-direction: column;\` empile les enfants verticalement. \`flex-wrap: wrap;\` les fait passer à la ligne s’il n’y a plus de place. Essaie de changer \`justify-content\` dans l’exemple du dessus !`
-				}
-			],
-			quiz: {
-				question: 'Sur quel élément met-on display: flex ?',
-				options: ['Sur chaque enfant', 'Sur le parent qui contient les éléments', 'Sur le body uniquement', 'Sur le <head>'],
-				answer: 1,
-				explain: 'display: flex se met sur le conteneur (le parent). Ce sont ses enfants qui se placent.'
-			},
-			exercise: {
-				instructions:
-					'Fais un menu de navigation : les liens dans `.menu` doivent être **côte à côte** (flex), avec un **espace** entre eux (`gap`) et **centrés** (`justify-content`). Le menu doit avoir un **fond**.',
-				mode: 'css',
-				starterHtml: '<nav class="menu">\n  <a href="#">🏠 Accueil</a>\n  <a href="#">🎮 Jeux</a>\n  <a href="#">🎵 Musique</a>\n  <a href="#">📞 Contact</a>\n</nav>\n',
-				starterCss: '.menu {\n  \n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n}\n',
-				checks: [
-					{ label: 'Le menu est en display: flex', test: (c) => style(c, '.menu', 'display') === 'flex' },
-					{ label: 'Il y a un espace (gap) entre les liens', test: (c) => px(style(c, '.menu', 'column-gap')) > 0 },
-					{ label: 'Les liens sont centrés (justify-content)', test: (c) => ['center', 'space-around', 'space-evenly', 'space-between'].includes(style(c, '.menu', 'justify-content')) },
-					{ label: 'Le menu a une couleur de fond', test: (c) => bg(c, '.menu') }
-				],
-				hints: ['.menu { display: flex; gap: 20px; }', 'Ajoute justify-content: center; et background-color: #222; et un peu de padding.'],
-				solutionHtml: '<nav class="menu">\n  <a href="#">🏠 Accueil</a>\n  <a href="#">🎮 Jeux</a>\n  <a href="#">🎵 Musique</a>\n  <a href="#">📞 Contact</a>\n</nav>\n',
-				solutionCss: '.menu {\n  display: flex;\n  gap: 20px;\n  justify-content: center;\n  background-color: #222;\n  padding: 15px;\n  border-radius: 10px;\n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n}\n'
-			}
-		},
-		{
 			id: 'survol',
+			difficulty: 2,
 			title: 'Survol et animations',
 			emoji: '🎬',
 			minutes: 9,
@@ -386,7 +557,54 @@ Joue avec les valeurs pour bien voir la différence !`,
 				solutionHtml: '<div class="jeux">\n  <div class="jeu">🏎️ Course</div>\n  <div class="jeu">⚔️ Aventure</div>\n  <div class="jeu">🧩 Puzzle</div>\n</div>\n',
 				solutionCss: '.jeux {\n  display: flex;\n  gap: 15px;\n}\n\n.jeu {\n  padding: 20px;\n  background-color: #ffd6e8;\n  border-radius: 12px;\n  transition: 0.3s;\n}\n\n.jeu:hover {\n  background-color: hotpink;\n  transform: translateY(-8px) rotate(-3deg);\n}\n'
 			}
-		}
+		},
+		{
+			id: 'flexbox',
+			difficulty: 3,
+			title: 'Bonus : Flexbox',
+			emoji: '🧲',
+			minutes: 10,
+			intro: '🌶️ **Leçon bonus**, un peu plus difficile ! Mettre des éléments **côte à côte**, les centrer, les espacer… Flexbox est LA technique des pros. Pas de panique si ça ne marche pas du premier coup.',
+			sections: [
+				{
+					title: 'display: flex',
+					text: `On met \`display: flex;\` sur le **parent** (la boîte qui contient les autres). Ses enfants se mettent alors **en ligne** !
+- \`gap\` : l’espace entre les enfants
+- \`justify-content\` : comment les répartir (\`center\`, \`space-between\`, \`space-around\`…)
+- \`align-items: center\` : les centrer verticalement`,
+					example: {
+						html: '<div class="rangee">\n  <div class="item">🍎</div>\n  <div class="item">🍌</div>\n  <div class="item">🍇</div>\n</div>',
+						css: '.rangee {\n  display: flex;\n  gap: 10px;\n  justify-content: center;\n  background-color: #eee;\n  padding: 10px;\n}\n\n.item {\n  font-size: 40px;\n  background-color: white;\n  padding: 10px;\n  border-radius: 10px;\n}'
+					}
+				},
+				{
+					title: 'En colonne ou en ligne ?',
+					text: `\`flex-direction: column;\` empile les enfants verticalement. \`flex-wrap: wrap;\` les fait passer à la ligne s’il n’y a plus de place. Essaie de changer \`justify-content\` dans l’exemple du dessus !`
+				}
+			],
+			quiz: {
+				question: 'Sur quel élément met-on display: flex ?',
+				options: ['Sur chaque enfant', 'Sur le parent qui contient les éléments', 'Sur le body uniquement', 'Sur le <head>'],
+				answer: 1,
+				explain: 'display: flex se met sur le conteneur (le parent). Ce sont ses enfants qui se placent.'
+			},
+			exercise: {
+				instructions:
+					'Fais un menu de navigation : les liens dans `.menu` doivent être **côte à côte** (flex), avec un **espace** entre eux (`gap`) et **centrés** (`justify-content`). Le menu doit avoir un **fond**.',
+				mode: 'css',
+				starterHtml: '<nav class="menu">\n  <a href="#">🏠 Accueil</a>\n  <a href="#">🎮 Jeux</a>\n  <a href="#">🎵 Musique</a>\n  <a href="#">📞 Contact</a>\n</nav>\n',
+				starterCss: '.menu {\n  \n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n}\n',
+				checks: [
+					{ label: 'Le menu est en display: flex', test: (c) => style(c, '.menu', 'display') === 'flex' },
+					{ label: 'Il y a un espace (gap) entre les liens', test: (c) => px(style(c, '.menu', 'column-gap')) > 0 },
+					{ label: 'Les liens sont centrés (justify-content)', test: (c) => ['center', 'space-around', 'space-evenly', 'space-between'].includes(style(c, '.menu', 'justify-content')) },
+					{ label: 'Le menu a une couleur de fond', test: (c) => bg(c, '.menu') }
+				],
+				hints: ['.menu { display: flex; gap: 20px; }', 'Ajoute justify-content: center; et background-color: #222; et un peu de padding.'],
+				solutionHtml: '<nav class="menu">\n  <a href="#">🏠 Accueil</a>\n  <a href="#">🎮 Jeux</a>\n  <a href="#">🎵 Musique</a>\n  <a href="#">📞 Contact</a>\n</nav>\n',
+				solutionCss: '.menu {\n  display: flex;\n  gap: 20px;\n  justify-content: center;\n  background-color: #222;\n  padding: 15px;\n  border-radius: 10px;\n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n}\n'
+			}
+		},
 	]
 };
 
@@ -399,6 +617,7 @@ export const projetModule: Module = {
 	lessons: [
 		{
 			id: 'page-fan',
+			difficulty: 2,
 			title: 'Ma page fan',
 			emoji: '🌟',
 			minutes: 30,
@@ -425,13 +644,13 @@ Tu peux à tout moment revenir aux leçons ou regarder le **Mémo**.`
 					{ label: 'HTML : une liste avec au moins 3 éléments', test: (c) => count(c, 'ul > li') >= 3 || count(c, 'ol > li') >= 3 },
 					{ label: 'HTML : au moins un lien', test: (c) => has(c, 'a[href]') },
 					{ label: 'CSS : un fond pour la page', test: (c) => bg(c, 'body') },
-					{ label: 'CSS : au moins un élément en display: flex', test: (c) => anyEl(c, (s) => s.display === 'flex') },
+					{ label: 'CSS : une police choisie (font-family)', test: (c) => anyEl(c, (s) => !s.fontFamily.startsWith('system-ui')) || !style(c, 'body', 'font-family').startsWith('system-ui') },
 					{ label: 'CSS : des coins arrondis quelque part', test: (c) => anyEl(c, (s) => parseFloat(s.borderTopLeftRadius) > 0) },
 					{ label: 'CSS : un effet au survol (:hover)', test: (c) => hasRule(c, (s) => s.includes(':hover')) }
 				],
 				hints: [
 					'Commence simple : un titre, une image, une liste de 3 faits sur ton sujet.',
-					'Pour le flex : mets plusieurs images dans une <div class="galerie"> et .galerie { display: flex; gap: 10px; }',
+					'Pour la police : body { font-family: Verdana; } (ou une police Google Fonts !)',
 					'Pour le hover : img:hover { transform: scale(1.05); }'
 				],
 				solutionHtml:
