@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@plugin "daisyui" {
+	themes:
+		cupcake --default,
+		synthwave --prefersdark;
+}
+
+@import '@fontsource/fredoka/400.css';
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/700.css';
+
+@theme {
+	--font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+	font-family: var(--font-display);
+}
+
+/* Texte des leçons */
+.lesson-text p {
+	margin-bottom: 0.6rem;
+	line-height: 1.65;
+}
+.lesson-text code {
+	font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+	background: color-mix(in oklab, var(--color-primary) 18%, transparent);
+	padding: 0.1rem 0.35rem;
+	border-radius: 0.35rem;
+	font-size: 0.92em;
+	white-space: nowrap;
+}
+.lesson-text ul {
+	list-style: disc;
+	padding-left: 1.4rem;
+	margin-bottom: 0.6rem;
+}
+.lesson-text li {
+	margin-bottom: 0.25rem;
+}
+
+/* CodeMirror */
+.cm-editor {
+	height: 100%;
+	font-size: 15px;
+}
+.cm-editor.cm-focused {
+	outline: none;
+}
+.cm-scroller {
+	font-family: ui-monospace, 'Cascadia Code', Menlo, monospace !important;
+}
+
+/* Confettis 🎉 */
+.confetti-piece {
+	position: fixed;
+	top: -12px;
+	width: 10px;
+	height: 14px;
+	z-index: 9999;
+	pointer-events: none;
+	animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+	to {
+		transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot));
+		opacity: 0.8;
+	}
+}
+
+@keyframes pop {
+	0% { transform: scale(0.6); opacity: 0; }
+	70% { transform: scale(1.08); opacity: 1; }
+	100% { transform: scale(1); }
+}
+.animate-pop {
+	animation: pop 0.45s ease-out;
+}
