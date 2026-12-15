@@ -503,7 +503,8 @@ export function createAirliner(variant = 0): Aircraft {
 		group.add(nacelle);
 		spinners.push({ obj: fan, axis: 'z', speed: 30 });
 		const e = new THREE.Object3D();
-		e.position.set(side * 1.15, -0.55, 0.2);
+		// Les traînées naissent derrière la queue, dans l'axe des réacteurs (pas autour de l'avion)
+		e.position.set(side * 1.15, -0.45, -3.6);
 		group.add(e);
 		emitters.push(e);
 	}

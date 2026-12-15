@@ -120,10 +120,15 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 	// Petits nuages de fumée derrière les avions
 	const puffGeo = new THREE.IcosahedronGeometry(0.12, 0);
 	const puffs: Puff[] = [];
-	const spawnPuff = (pos: THREE.Vector3, scale = 1) => {
-		const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7, depthWrite: false }));
+	type PuffStyle = { scale: number; grow: number; alpha: number; seconds: number };
+	const SMOKE: PuffStyle = { scale: 1, grow: 2.5, alpha: 0.6, seconds: 1.2 };
+	// Traînée de condensation : fine au départ, s'élargit doucement, plus transparente
+	const CONTRAIL: PuffStyle = { scale: 2.4, grow: 1.3, alpha: 0.5, seconds: 2.4 };
+	const spawnPuff = (pos: THREE.Vector3, style: PuffStyle) => {
+		const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: style.alpha, depthWrite: false }));
 		m.position.copy(pos);
-		m.userData.scale = scale;
+		m.userData.style = style;
+		m.scale.setScalar(style.scale);
 		scene.add(m);
 		puffs.push({ mesh: m, life: 1 });
 	};
@@ -220,17 +225,18 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 				f.puffTimer = 0;
 				for (const e of f.emitters) {
 					e.getWorldPosition(tailPos);
-					spawnPuff(tailPos, f.kind === 'airliner' ? 2.2 : 1);
+					spawnPuff(tailPos, f.kind === 'airliner' ? CONTRAIL : SMOKE);
 				}
 			}
 		}
 
 		for (let i = puffs.length - 1; i >= 0; i--) {
 			const p = puffs[i];
-			p.life -= dt / 1.2;
+			const st = p.mesh.userData.style as PuffStyle;
+			p.life -= dt / st.seconds;
 			const m = p.mesh.material as THREE.MeshBasicMaterial;
-			m.opacity = Math.max(0, p.life * 0.6);
-			p.mesh.scale.setScalar((1 + (1 - p.life) * 2.5) * (p.mesh.userData.scale ?? 1));
+			m.opacity = Math.max(0, p.life * st.alpha);
+			p.mesh.scale.setScalar(st.scale * (1 + (1 - p.life) * st.grow));
 			if (p.life <= 0) {
 				scene.remove(p.mesh);
 				m.dispose();
