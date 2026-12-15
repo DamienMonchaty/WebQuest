@@ -3,7 +3,6 @@
 	import { modules, lessonKey, totalLessons } from '#lib/content/index.ts';
 	import { progress, AVATARS, LEVELS } from '#lib/progress.svelte.ts';
 	import { badges } from '#lib/badges.ts';
-	import PlanesSky from '#lib/components/PlanesSky.svelte';
 
 	let nameInput = $state('');
 
@@ -24,11 +23,6 @@
 		progress.save();
 	}
 </script>
-
-<!-- Ciel bleu plein écran avec les avions 3D, derrière tout le contenu de l'accueil -->
-<div class="sky-bg pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-	<PlanesSky options={{ planes: 4, area: 'full', clouds: 12, size: 0.5 }} />
-</div>
 
 {#if !progress.pseudo}
 	<!-- Écran d'accueil : choix du pseudo et de l'avatar -->

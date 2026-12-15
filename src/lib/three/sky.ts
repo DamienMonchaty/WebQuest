@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { createPlane, createCloud, disposeScene, PALETTES, type Plane } from './plane.ts';
+import { createPlane, createAirliner, createHelicopter, createCloud, disposeScene, addStudioLight, PALETTES, type Aircraft } from './plane.ts';
 
-type Flyer = Plane & {
+type Flyer = Aircraft & {
+	emitTimer?: number;
 	curve: THREE.CatmullRomCurve3;
 	t: number;
 	speed: number;
@@ -30,7 +31,7 @@ export type SkyOptions = {
  * Renvoie une fonction pour tout arrêter et libérer la mémoire.
  */
 export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
-	const { planes = 3, area = 'full', clouds = 6, size = 0.55, band = 'full' } = opts;
+	const { planes = 5, area = 'full', clouds = 6, size = 0.55, band = 'full' } = opts;
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -44,10 +45,8 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 	const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
 	camera.position.set(0, 0.5, 12);
 
-	scene.add(new THREE.HemisphereLight(0xffffff, 0x8899cc, 2.2));
-	const sun = new THREE.DirectionalLight(0xfff2cc, 2.2);
-	sun.position.set(5, 8, 6);
-	scene.add(sun);
+	renderer.toneMapping = THREE.ACESFilmicToneMapping;
+	const env = addStudioLight(renderer, scene);
 
 	// Zone de vol (en unités 3D) selon la largeur visible
 	let halfW = 8;
@@ -55,8 +54,10 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 	const xRange = () => (area === 'right' ? [halfW * 0.15, halfW * 0.92] : [-halfW * 0.9, halfW * 0.9]);
 
 	const rand = Math.random;
-	const makeCurve = () => {
+	// depth : profondeur moyenne (les avions de ligne volent plus loin, plus haut)
+	const makeCurve = (kind: Aircraft['kind'] = 'plane') => {
 		const [x0, x1] = xRange();
+		const far = kind === 'airliner';
 		const pts: THREE.Vector3[] = [];
 		const n = 5;
 		for (let i = 0; i < n; i++) {
@@ -67,20 +68,41 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 			pts.push(
 				new THREE.Vector3(
 					cx + Math.cos(a) * rx * (0.6 + rand() * 0.4),
-					band === 'top' ? halfH * (0.15 + rand() * 0.45) : (rand() - 0.4) * halfH * 1.1,
-					-2.5 + Math.sin(a) * 3 * (0.6 + rand() * 0.4)
+					band === 'top' || far ? halfH * (far ? 0.35 + rand() * 0.4 : 0.15 + rand() * 0.45) : (rand() - 0.4) * halfH * 1.1,
+					(far ? -9 : -2.5) + Math.sin(a) * (far ? 2 : 3) * (0.6 + rand() * 0.4)
 				)
 			);
 		}
 		return new THREE.CatmullRomCurve3(pts, true, 'centripetal');
 	};
 
+	// La flotte : petits avions, biplans, avions de ligne et hélicoptères
+	const FLEET: (() => Aircraft)[] = [
+		() => createPlane(PALETTES[0], 'mono', 7),
+		() => createAirliner(0),
+		() => createHelicopter(PALETTES[1]),
+		() => createPlane(PALETTES[2], 'biplane', 23),
+		() => createPlane(PALETTES[3], 'mono', 42),
+		() => createAirliner(1),
+		() => createHelicopter(PALETTES[2]),
+		() => createPlane(PALETTES[1], 'biplane', 99)
+	];
+	const SPEED = { plane: 0.05, airliner: 0.018, helicopter: 0.03 };
+	const SIZE = { plane: 1, airliner: 0.75, helicopter: 0.95 };
 	const flyers: Flyer[] = [];
 	for (let i = 0; i < planes; i++) {
-		const p = createPlane(PALETTES[i % PALETTES.length]);
-		p.group.scale.setScalar(size);
-		scene.add(p.group);
-		flyers.push({ ...p, curve: makeCurve(), t: i / planes, speed: 0.045 + rand() * 0.03, roll: 0, trick: 0, puffTimer: 0 });
+		const a = FLEET[i % FLEET.length]();
+		a.group.scale.setScalar(size * SIZE[a.kind]);
+		scene.add(a.group);
+		flyers.push({
+			...a,
+			curve: makeCurve(a.kind),
+			t: i / planes,
+			speed: SPEED[a.kind] * (0.85 + rand() * 0.35),
+			roll: 0,
+			trick: 0,
+			puffTimer: 0
+		});
 	}
 
 	const cloudObjs: THREE.Group[] = [];
@@ -98,9 +120,10 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 	// Petits nuages de fumée derrière les avions
 	const puffGeo = new THREE.IcosahedronGeometry(0.12, 0);
 	const puffs: Puff[] = [];
-	const spawnPuff = (pos: THREE.Vector3) => {
-		const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 }));
+	const spawnPuff = (pos: THREE.Vector3, scale = 1) => {
+		const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7, depthWrite: false }));
 		m.position.copy(pos);
+		m.userData.scale = scale;
 		scene.add(m);
 		puffs.push({ mesh: m, life: 1 });
 	};
@@ -117,7 +140,7 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 		const changed = Math.abs(newHalfW - halfW) > 0.5;
 		halfW = newHalfW;
 		halfH = visH / 2;
-		if (changed) for (const f of flyers) f.curve = makeCurve();
+		if (changed) for (const f of flyers) f.curve = makeCurve(f.kind);
 	};
 	const ro = new ResizeObserver(resize);
 	ro.observe(container);
@@ -173,7 +196,8 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 			f.curve.getTangentAt(f.t, t1);
 			f.curve.getTangentAt((f.t + 0.03) % 1, t2);
 			const turn = t1.x * t2.z - t1.z * t2.x;
-			f.roll += (THREE.MathUtils.clamp(-turn * 6, -0.9, 0.9) - f.roll) * 0.05;
+			const maxRoll = f.kind === 'airliner' ? 0.35 : f.kind === 'helicopter' ? 0.3 : 0.9;
+			f.roll += (THREE.MathUtils.clamp(-turn * 6, -maxRoll, maxRoll) - f.roll) * 0.05;
 			let roll = f.roll;
 			if (f.trick > 0) {
 				f.trick += dt / 0.9;
@@ -181,13 +205,23 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 				if (f.trick >= 1) f.trick = 0;
 			}
 			f.group.rotateZ(roll);
-			f.propeller.rotation.z += dt * 40;
+			if (f.kind === 'helicopter') f.group.rotateX(0.18); // un hélico penche le nez en avançant
+			for (const sp of f.spinners) sp.obj.rotation[sp.axis] += dt * sp.speed;
+			// L'écharpe du pilote flotte au vent 🧣
+			if (f.scarf) {
+				f.scarf.rotation.y = Math.sin(clock.elapsedTime * 14 + f.t * 50) * 0.35;
+				f.scarf.rotation.x = 0.15 + Math.sin(clock.elapsedTime * 9 + f.t * 30) * 0.1;
+			}
+			// Petit tangage doux
+			f.group.position.y += Math.sin(clock.elapsedTime * 1.6 + f.t * 20) * 0.05;
 
 			f.puffTimer += dt;
-			if (f.puffTimer > 0.07) {
+			if (f.emitters.length && f.puffTimer > (f.kind === 'airliner' ? 0.05 : 0.07)) {
 				f.puffTimer = 0;
-				f.tail.getWorldPosition(tailPos);
-				spawnPuff(tailPos);
+				for (const e of f.emitters) {
+					e.getWorldPosition(tailPos);
+					spawnPuff(tailPos, f.kind === 'airliner' ? 2.2 : 1);
+				}
 			}
 		}
 
@@ -196,7 +230,7 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 			p.life -= dt / 1.2;
 			const m = p.mesh.material as THREE.MeshBasicMaterial;
 			m.opacity = Math.max(0, p.life * 0.6);
-			p.mesh.scale.setScalar(1 + (1 - p.life) * 2.5);
+			p.mesh.scale.setScalar((1 + (1 - p.life) * 2.5) * (p.mesh.userData.scale ?? 1));
 			if (p.life <= 0) {
 				scene.remove(p.mesh);
 				m.dispose();
@@ -236,6 +270,7 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 		window.removeEventListener('pointermove', onMove);
 		window.removeEventListener('pointerdown', onClick);
 		disposeScene(scene);
+		env.dispose();
 		puffGeo.dispose();
 		renderer.dispose();
 		canvas.remove();

@@ -5,6 +5,7 @@
 	import { progress } from '#lib/progress.svelte.ts';
 	import { badges, type Badge } from '#lib/badges.ts';
 	import { confetti } from '#lib/confetti.ts';
+	import PlanesSky from '#lib/components/PlanesSky.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -38,6 +39,11 @@
 </svelte:head>
 
 <div class="isolate flex min-h-screen flex-col bg-base-200">
+	<!-- Ciel bleu plein écran avec les avions 3D, derrière le contenu de toutes les pages -->
+	<div class="sky-bg pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+		<PlanesSky options={{ planes: 6, area: 'full', clouds: 12, size: 0.5 }} />
+	</div>
+
 	<header class="navbar sticky top-0 z-40 bg-base-100/90 shadow-sm backdrop-blur">
 		<div class="navbar-start">
 			<div class="dropdown">

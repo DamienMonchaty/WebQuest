@@ -15,7 +15,7 @@
 	}
 </script>
 
-<div class="card border-2 border-info/30 bg-info/5">
+<div class="card border-2 border-info/40 bg-base-100">
 	<div class="card-body gap-3">
 		<h3 class="card-title text-lg">🤔 Petit quiz</h3>
 		<p class="font-bold">{quiz.question}</p>

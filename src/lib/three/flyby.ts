@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createPlane, disposeScene, PALETTES } from './plane.ts';
+import { createPlane, disposeScene, addStudioLight, PALETTES } from './plane.ts';
 
 let running = false;
 
@@ -20,13 +20,11 @@ export function flyby(message = 'BRAVO !') {
 	const scene = new THREE.Scene();
 	const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
 	camera.position.set(0, 0, 14);
-	scene.add(new THREE.HemisphereLight(0xffffff, 0x8899cc, 2.4));
-	const sun = new THREE.DirectionalLight(0xfff2cc, 2);
-	sun.position.set(4, 6, 8);
-	scene.add(sun);
+	renderer.toneMapping = THREE.ACESFilmicToneMapping;
+	const env = addStudioLight(renderer, scene);
 
 	const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-	const plane = createPlane(palette);
+	const plane = createPlane(palette, Math.random() < 0.5 ? 'mono' : 'biplane', 1);
 	plane.group.scale.setScalar(0.8);
 	scene.add(plane.group);
 
@@ -77,10 +75,11 @@ export function flyby(message = 'BRAVO !') {
 		plane.group.rotation.set(0, Math.PI / 2, 0);
 		plane.group.rotateX(-dy * 0.8); // nez qui suit la courbe
 		plane.group.rotateZ(Math.sin(time * 3) * 0.12);
-		plane.propeller.rotation.z += 0.9;
+		for (const sp of plane.spinners) sp.obj.rotation[sp.axis] += sp.speed / 45;
+		if (plane.scarf) plane.scarf.rotation.y = Math.sin(time * 16) * 0.4;
 
 		// La banderole suit, en ondulant
-		plane.tail.getWorldPosition(tailPos);
+		plane.emitters[0].getWorldPosition(tailPos);
 		const bx = tailPos.x - 0.8 - 2.4;
 		banner.position.set(bx, tailPos.y - 0.05, -0.2);
 		const pos = bannerGeo.attributes.position;
@@ -98,6 +97,7 @@ export function flyby(message = 'BRAVO !') {
 		if (k >= 1) {
 			renderer.setAnimationLoop(null);
 			disposeScene(scene);
+			env.dispose();
 			renderer.dispose();
 			canvas.remove();
 			running = false;
