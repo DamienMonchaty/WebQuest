@@ -3,6 +3,7 @@
 	import { modules, lessonKey, totalLessons } from '#lib/content/index.ts';
 	import { progress, AVATARS, LEVELS } from '#lib/progress.svelte.ts';
 	import { badges } from '#lib/badges.ts';
+	import PlanesSky from '#lib/components/PlanesSky.svelte';
 
 	let nameInput = $state('');
 
@@ -26,10 +27,11 @@
 
 {#if !progress.pseudo}
 	<!-- Écran d'accueil : choix du pseudo et de l'avatar -->
-	<div class="hero min-h-[70vh]">
-		<div class="hero-content text-center">
+	<div class="hero relative min-h-[70vh] w-full overflow-hidden rounded-box bg-gradient-to-b from-info/25 to-transparent">
+		<PlanesSky options={{ planes: 3, area: 'full', clouds: 7, size: 0.5 }} />
+		<div class="hero-content pointer-events-none relative text-center [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
 			<div class="max-w-xl">
-				<div class="animate-bounce text-7xl">🚀</div>
+				<div class="animate-bounce text-7xl">✈️</div>
 				<h1 class="mt-4 text-5xl font-bold">Bienvenue dans <span class="text-primary">WebQuest</span>&nbsp;!</h1>
 				<p class="py-6 text-lg">
 					Ici tu vas apprendre à créer tes propres pages web avec le <strong>HTML</strong> et le <strong>CSS</strong>. Des leçons
@@ -60,8 +62,9 @@
 {:else}
 	<!-- Tableau de bord -->
 	<section class="grid gap-4 md:grid-cols-3">
-		<div class="card bg-gradient-to-br from-primary to-secondary text-primary-content shadow-lg md:col-span-2">
-			<div class="card-body">
+		<div class="card relative overflow-hidden bg-gradient-to-br from-primary to-secondary text-primary-content shadow-lg md:col-span-2">
+			<PlanesSky options={{ planes: 2, area: 'right', clouds: 3, size: 0.85, band: 'top' }} />
+			<div class="card-body pointer-events-none relative [&_a]:pointer-events-auto">
 				<div class="flex items-center gap-4">
 					<div class="text-6xl">{progress.avatar}</div>
 					<div>

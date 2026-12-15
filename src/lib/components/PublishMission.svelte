@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Publish } from '#lib/content/types.ts';
 	import { progress } from '#lib/progress.svelte.ts';
-	import { confetti } from '#lib/confetti.ts';
+	import { celebrate } from '#lib/celebrate.ts';
 	import { md } from '#lib/md.ts';
 
 	let { publish, id }: { publish: Publish; id: string } = $props();
@@ -32,7 +32,7 @@
 		gained = progress.completeLesson(id, publish.xp);
 		progress.save();
 		status = 'ok';
-		confetti(150);
+		celebrate('EN LIGNE !', 150);
 	}
 
 	async function check() {

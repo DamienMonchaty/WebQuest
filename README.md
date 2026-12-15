@@ -22,7 +22,7 @@ Chaque leçon contient :
 
 Chaque leçon affiche sa difficulté : ⭐ facile, ⭐⭐ moyen, 🌶️ bonus.
 
-Et aussi : un pseudo et un avatar, des **XP**, des **niveaux**, **11 badges** (avec une notification quand on en gagne un), des confettis 🎉,
+Et aussi : des **avions 3D** animés avec three.js (accueil, et banderole « BRAVO ! » à chaque réussite), un pseudo et un avatar, des **XP**, des **niveaux**, **11 badges** (avec une notification quand on en gagne un), des confettis 🎉,
 un **bac à sable** libre (avec modèles et téléchargement de la page en `index.html`, prête à publier), un **mémo** (antisèche),
 et un thème clair/sombre.
 

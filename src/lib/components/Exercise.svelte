@@ -3,7 +3,7 @@
 	import Preview from './Preview.svelte';
 	import type { Lesson } from '#lib/content/types.ts';
 	import { progress } from '#lib/progress.svelte.ts';
-	import { confetti } from '#lib/confetti.ts';
+	import { celebrate } from '#lib/celebrate.ts';
 	import { md } from '#lib/md.ts';
 	import { downloadIndex } from '#lib/download.ts';
 
@@ -49,7 +49,7 @@
 		checking = false;
 		if (results.every((r) => r)) {
 			gained = progress.completeLesson(id, xp);
-			confetti();
+			celebrate('BRAVO !');
 			onsuccess?.();
 		}
 	}
