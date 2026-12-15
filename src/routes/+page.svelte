@@ -99,6 +99,13 @@
 		</div>
 	</section>
 
+	{#if progress.siteUrl}
+		<div class="alert alert-success mt-4">
+			<span class="text-2xl">🌍</span>
+			<span><strong>Ta page est en ligne :</strong> <a class="link font-mono" href={progress.siteUrl} target="_blank" rel="noopener">{progress.siteUrl}</a></span>
+		</div>
+	{/if}
+
 	<h2 class="mt-8 mb-3 text-2xl font-bold">🗺️ Ton parcours</h2>
 	<section class="grid gap-4 md:grid-cols-3">
 		{#each modules as m}
@@ -125,7 +132,7 @@
 	</section>
 
 	<h2 class="mt-8 mb-3 text-2xl font-bold">🏅 Tes badges</h2>
-	<section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+	<section class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
 		{#each badgeList as b}
 			<div class="card bg-base-100 text-center shadow-sm" class:opacity-40={!b.ok} class:grayscale={!b.ok}>
 				<div class="card-body items-center p-4">

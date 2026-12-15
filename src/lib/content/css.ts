@@ -613,7 +613,7 @@ export const projetModule: Module = {
 	title: 'Projet final',
 	emoji: '🏆',
 	color: 'accent',
-	description: 'Utilise tout ce que tu as appris pour créer TA page fan, de A à Z.',
+	description: 'Crée TA page fan de A à Z, puis publie-la sur Internet avec Git et GitHub !',
 	lessons: [
 		{
 			id: 'page-fan',
@@ -628,7 +628,7 @@ export const projetModule: Module = {
 					text: `- Choisis ton sujet 🎯
 - Écris d’abord le **HTML** : un \`<header>\` avec un titre, une image, une liste, un lien…
 - Puis passe au **CSS** : couleurs, polices, flexbox, coins arrondis, effets au survol…
-- Montre le résultat à ton tuteur ou ta tutrice de stage ! 😎
+- Clique sur **💾 Télécharger index.html** : dans la leçon suivante, tu vas la mettre **en ligne** pour de vrai ! 🌍
 Tu peux à tout moment revenir aux leçons ou regarder le **Mémo**.`
 				}
 			],
@@ -636,6 +636,7 @@ Tu peux à tout moment revenir aux leçons ou regarder le **Mémo**.`
 				instructions: 'Construis ta page fan. Chaque mission validée te rapproche du titre de **Légende du Web** !',
 				mode: 'css',
 				xp: 150,
+				downloadable: true,
 				starterHtml: '<header>\n  <h1>Mon sujet préféré</h1>\n</header>\n\n<main>\n  \n</main>\n',
 				starterCss: 'body {\n  \n}\n',
 				checks: [
@@ -658,6 +659,85 @@ Tu peux à tout moment revenir aux leçons ou regarder le **Mémo**.`
 				solutionCss:
 					'body {\n  background-color: #1a1a2e;\n  color: #eee;\n  font-family: Verdana, sans-serif;\n  padding: 20px;\n}\n\nheader {\n  text-align: center;\n  background-color: #e94560;\n  padding: 20px;\n  border-radius: 16px;\n}\n\n.galerie {\n  display: flex;\n  gap: 15px;\n  justify-content: center;\n  margin: 20px 0;\n}\n\n.galerie img {\n  border-radius: 12px;\n  transition: 0.3s;\n}\n\n.galerie img:hover {\n  transform: scale(1.08) rotate(2deg);\n}\n\na {\n  color: #ffd166;\n}\n'
 			}
-		}
+		},
+		{
+			id: 'publier',
+			difficulty: 2,
+			title: 'Mettre ma page en ligne',
+			emoji: '🌍',
+			minutes: 30,
+			intro: 'Dernière étape : publier ta page sur Internet, avec une **vraie adresse** que tu pourras envoyer à tes potes et à ta famille ! Pour ça, on va utiliser **Git** et **GitHub**, les outils de tous les développeurs du monde.',
+			sections: [
+				{
+					title: 'Git, c’est quoi ?',
+					text: `**Git** est une machine à remonter le temps pour ton code. 🕰️
+Chaque fois que tu enregistres une étape de ton travail, Git garde une **photo** de tes fichiers. Si tu casses tout, tu peux revenir en arrière !
+Le vocabulaire à connaître :
+- **dépôt** (en anglais : repository, ou repo) : le dossier de ton projet, suivi par Git
+- **commit** : une sauvegarde, avec un petit message qui dit ce que tu as changé (ex : « Ajout de la galerie »)
+- **push** : envoyer tes commits sur Internet
+- **main** : la branche principale, la version « officielle » de ton projet`
+				},
+				{
+					title: 'GitHub et GitHub Pages',
+					text: `**GitHub** est un site qui garde tes dépôts Git en ligne. Plus de 100 millions de développeurs l’utilisent !
+Et il a un super pouvoir : **GitHub Pages**. Il transforme un dépôt qui contient un fichier \`index.html\` en un **vrai site web**, gratuitement, à l’adresse :
+\`https://ton-pseudo.github.io/nom-du-depot/\`
+Pourquoi \`index.html\` ? Parce que c’est le nom de la page que les navigateurs ouvrent **par défaut** quand on arrive sur un site.`
+				},
+				{
+					title: 'Modifier ta page plus tard',
+					text: `Tu as amélioré ta page ? Télécharge le nouveau \`index.html\`, puis dans ton dépôt sur GitHub : **Add file → Upload files**, glisse le fichier, écris un message de commit et clique **Commit changes**.
+Ta page se met à jour toute seule en une minute ou deux.
+Dans l’onglet **Commits** de ton dépôt, tu vois toutes tes versions : c’est l’historique de Git ! 📜`
+				},
+				{
+					title: 'Bonus : Git comme les pros',
+					text: `Les développeurs utilisent souvent Git **en ligne de commande**, dans un terminal. Voici les commandes de base (demande à ton tuteur ou ta tutrice de te montrer !) :
+- \`git clone https://github.com/ton-pseudo/ma-page\` : copier un dépôt sur ton ordi
+- \`git add index.html\` : préparer un fichier pour le prochain commit
+- \`git commit -m "Ajout de la galerie"\` : faire un commit
+- \`git push\` : envoyer tes commits sur GitHub
+- \`git log\` : voir l’historique
+
+Astuce de pro : si tu appelles ton dépôt \`ton-pseudo.github.io\`, ton site sera directement à l’adresse \`https://ton-pseudo.github.io/\` 😎`
+				}
+			],
+			quiz: {
+				question: 'Qu’est-ce qu’un commit ?',
+				options: ['Un bug dans le code', 'Une sauvegarde de ton travail avec un message', 'Un site web', 'Un mot de passe GitHub'],
+				answer: 1,
+				explain: 'Un commit est une sauvegarde (une « photo » de tes fichiers) avec un message qui explique ce qui a changé.'
+			},
+			publish: {
+				xp: 100,
+				steps: [
+					{
+						title: 'Récupère ton fichier index.html',
+						text: 'Dans la leçon **Ma page fan** (ou dans le **Bac à sable**), clique sur **💾 Télécharger index.html**. Le fichier arrive dans ton dossier Téléchargements.'
+					},
+					{
+						title: 'Crée ton compte GitHub',
+						text: 'Va sur [github.com](https://github.com/signup) et crée un compte, **avec l’aide de ton tuteur ou ta tutrice**. Choisis bien ton pseudo : il sera dans l’adresse de ton site !'
+					},
+					{
+						title: 'Crée un dépôt',
+						text: 'En haut à droite, clique sur **+** puis **New repository**. Nom : `ma-page` (sans espaces ni accents). Coche **Public**, puis clique **Create repository**.'
+					},
+					{
+						title: 'Envoie ton fichier (ton premier commit !)',
+						text: 'Clique sur le lien **uploading an existing file**, glisse ton `index.html` dans la page. En bas, écris un message de commit, par exemple « Ma première page », puis clique **Commit changes**. 🎉'
+					},
+					{
+						title: 'Active GitHub Pages',
+						text: 'Dans ton dépôt, va dans **Settings** puis **Pages** (menu de gauche). Dans **Source**, choisis **Deploy from a branch**, puis la branche **main** et le dossier **/ (root)**. Clique **Save**.'
+					},
+					{
+						title: 'Attends une à deux minutes…',
+						text: 'GitHub construit ton site ⏳. Recharge la page **Settings → Pages** : l’adresse de ton site apparaît en haut, avec un bouton **Visit site**.'
+					}
+				]
+			}
+		},
 	]
 };

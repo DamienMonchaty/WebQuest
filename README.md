@@ -11,7 +11,7 @@ Construite avec **SvelteKit**, **Tailwind CSS** et **daisyUI**. L’éditeur de 
 | --- | --- |
 | 🦴 HTML : le squelette (12) | balises, titres et textes, mise en forme (mark, del, sup…), emojis et commentaires, listes, liens, images, images cliquables et légendes, structure d’une page, tableaux, formulaires, zones de page |
 | 🎨 CSS : le style (12) | syntaxe, couleurs, texte, polices (dont Google Fonts), images et filtres, fonds et dégradés, classes et id, liens et listes, modèle de boîte, coins arrondis et ombres, survol et transitions, 🌶️ bonus Flexbox |
-| 🏆 Projet final | « Ma page fan » : une page complète sur le sujet de son choix |
+| 🏆 Projet final (2) | « Ma page fan » : une page complète sur le sujet de son choix, puis « Mettre ma page en ligne » : Git et GitHub expliqués simplement, et publication de sa page sur GitHub Pages par l’élève lui-même |
 
 Chaque leçon contient :
 
@@ -22,8 +22,8 @@ Chaque leçon contient :
 
 Chaque leçon affiche sa difficulté : ⭐ facile, ⭐⭐ moyen, 🌶️ bonus.
 
-Et aussi : un pseudo et un avatar, des **XP**, des **niveaux**, **10 badges** (avec une notification quand on en gagne un), des confettis 🎉,
-un **bac à sable** libre (avec modèles et téléchargement de la page en `.html`), un **mémo** (antisèche),
+Et aussi : un pseudo et un avatar, des **XP**, des **niveaux**, **11 badges** (avec une notification quand on en gagne un), des confettis 🎉,
+un **bac à sable** libre (avec modèles et téléchargement de la page en `index.html`, prête à publier), un **mémo** (antisèche),
 et un thème clair/sombre.
 
 La progression (pseudo, XP, missions, quiz, badges, code en cours de chaque exercice, bac à sable) est enregistrée

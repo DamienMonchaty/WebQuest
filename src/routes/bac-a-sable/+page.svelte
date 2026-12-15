@@ -2,6 +2,7 @@
 	import CodeEditor from '#lib/components/CodeEditor.svelte';
 	import Preview from '#lib/components/Preview.svelte';
 	import { progress } from '#lib/progress.svelte.ts';
+	import { downloadIndex } from '#lib/download.ts';
 
 	const DEFAULT = {
 		html: '<h1>Mon bac à sable 🧪</h1>\n<p>Ici, pas de mission : teste tout ce que tu veux !</p>\n<button>Clique-moi</button>\n',
@@ -39,12 +40,7 @@
 	}
 
 	function download() {
-		const page = `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>Ma page</title>\n<style>\n${css}\n</style>\n</head>\n<body>\n${html}\n</body>\n</html>\n`;
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
-		a.download = 'ma-page.html';
-		a.click();
-		URL.revokeObjectURL(a.href);
+		downloadIndex(html, css);
 	}
 </script>
 
@@ -66,7 +62,7 @@
 		<button class="btn" onclick={() => (layout = layout === 'cote' ? 'dessous' : 'cote')}>
 			{layout === 'cote' ? '⬇️ Aperçu en dessous' : '➡️ Aperçu à côté'}
 		</button>
-		<button class="btn btn-primary" onclick={download}>💾 Télécharger ma page</button>
+		<button class="btn btn-primary" onclick={download}>💾 Télécharger index.html</button>
 	</div>
 </div>
 

@@ -30,6 +30,14 @@
 		['transition', 'Changement progressif', 'transition: 0.3s;'],
 		['transform', 'Agrandir, tourner…', 'transform: scale(1.2);']
 	];
+	const git = [
+		['dépôt (repo)', 'Le dossier de ton projet, suivi par Git'],
+		['commit', 'Une sauvegarde avec un message'],
+		['push', 'Envoyer tes commits sur GitHub'],
+		['main', 'La branche principale'],
+		['GitHub Pages', 'Transforme un dépôt avec un index.html en site web'],
+		['git add / commit / push', 'Les 3 commandes du quotidien']
+	];
 	const selectors = [
 		['p', 'Tous les paragraphes'],
 		['.ma-classe', 'Les éléments avec class="ma-classe"'],
@@ -90,6 +98,19 @@
 				</table>
 			</div>
 		</div>
+	</div>
+</div>
+
+<div class="card mt-6 bg-base-100 shadow">
+	<div class="card-body">
+		<h2 class="card-title text-2xl">🌍 Git et GitHub</h2>
+		<table class="table table-sm">
+			<tbody>
+				{#each git as [w, d]}
+					<tr><td><code class="font-mono text-accent">{w}</code></td><td>{d}</td></tr>
+				{/each}
+			</tbody>
+		</table>
 	</div>
 </div>
 

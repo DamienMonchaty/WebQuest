@@ -20,7 +20,8 @@ const RULES: Rule[] = [
 	{ id: 'css', emoji: '🎨', name: 'Artiste CSS', desc: 'Finir le module CSS (hors bonus)', test: (p) => doneIn(p, 'css', (d) => d !== 3) },
 	{ id: 'piment', emoji: '🌶️', name: 'Ça pique !', desc: 'Réussir la leçon bonus Flexbox', test: (p) => !!p.done['css/flexbox'] },
 	{ id: 'quiz-master', emoji: '🎓', name: 'Quiz master', desc: 'Réussir tous les quiz', test: (p) => Object.keys(p.quiz).length >= totalQuiz },
-	{ id: 'createur', emoji: '🏆', name: 'Créateur·rice', desc: 'Finir le projet final', test: (p) => doneIn(p, 'projet') },
+	{ id: 'createur', emoji: '🏆', name: 'Créateur·rice', desc: 'Réussir ta page fan', test: (p) => !!p.done['projet/page-fan'] },
+	{ id: 'en-ligne', emoji: '🌍', name: 'En ligne', desc: 'Publier ta page sur GitHub Pages', test: (p) => !!p.done['projet/publier'] },
 	{ id: 'bac-a-sable', emoji: '🧪', name: 'Explorateur·rice', desc: 'Bricoler dans le bac à sable', test: (p) => p.playground !== null }
 ];
 

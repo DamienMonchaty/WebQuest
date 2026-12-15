@@ -5,11 +5,12 @@
 	import { progress } from '#lib/progress.svelte.ts';
 	import { confetti } from '#lib/confetti.ts';
 	import { md } from '#lib/md.ts';
+	import { downloadIndex } from '#lib/download.ts';
 
 	let { lesson, id, onsuccess }: { lesson: Lesson; id: string; onsuccess?: () => void } = $props();
 
 	// svelte-ignore state_referenced_locally
-	const ex = lesson.exercise;
+	const ex = lesson.exercise!;
 	// svelte-ignore state_referenced_locally
 	const draft = progress.drafts[id];
 	let html = $state(draft?.html ?? ex.starterHtml);
@@ -128,6 +129,9 @@
 				💡 Un indice ({ex.hints.length - hintsShown})
 			</button>
 			<button class="btn btn-ghost" onclick={() => (showSolution = !showSolution)}>👀 Solution</button>
+			{#if ex.downloadable}
+				<button class="btn btn-secondary sm:ml-auto" onclick={() => downloadIndex(html, css, lesson.title)}>💾 Télécharger index.html</button>
+			{/if}
 		</div>
 
 		{#each ex.hints.slice(0, hintsShown) as h, i}

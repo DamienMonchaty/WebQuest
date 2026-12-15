@@ -7,6 +7,7 @@
 	import TryIt from '#lib/components/TryIt.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import Exercise from '#lib/components/Exercise.svelte';
+	import PublishMission from '#lib/components/PublishMission.svelte';
 
 	const found = $derived(findLesson(page.params.module ?? '', page.params.lecon ?? ''));
 	const key = $derived(found ? lessonKey(found.mod, found.lesson) : '');
@@ -53,7 +54,11 @@
 				<Quiz quiz={lesson.quiz} id={key} />
 			{/if}
 
-			<Exercise {lesson} id={key} />
+			{#if lesson.exercise}
+				<Exercise {lesson} id={key} />
+			{:else if lesson.publish}
+				<PublishMission publish={lesson.publish} id={key} />
+			{/if}
 
 			<nav class="flex flex-wrap justify-between gap-2 pt-4">
 				{#if prev}

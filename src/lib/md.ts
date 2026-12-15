@@ -5,6 +5,7 @@ const inline = (s: string) =>
 	esc(s)
 		.replace(/`([^`]+)`/g, '<code>$1</code>')
 		.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+		.replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>')
 		.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a class="link link-primary" href="$2" target="_blank" rel="noopener">$1</a>');
 
 export function md(text: string): string {

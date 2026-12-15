@@ -43,6 +43,14 @@ export type Exercise = {
 	solutionHtml: string;
 	solutionCss?: string;
 	xp?: number;
+	/** Affiche un bouton « Télécharger index.html » */
+	downloadable?: boolean;
+};
+
+/** Mission de publication : des étapes à cocher puis l'adresse de la page en ligne */
+export type Publish = {
+	steps: { title: string; text: string }[];
+	xp: number;
 };
 
 export type Lesson = {
@@ -55,7 +63,9 @@ export type Lesson = {
 	intro: string;
 	sections: Section[];
 	quiz?: Quiz;
-	exercise: Exercise;
+	/** Une leçon a soit un exercice de code, soit une mission de publication */
+	exercise?: Exercise;
+	publish?: Publish;
 };
 
 export type Module = {
