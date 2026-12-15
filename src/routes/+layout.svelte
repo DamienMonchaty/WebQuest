@@ -37,7 +37,7 @@
 	<title>WebQuest – Apprends le HTML et le CSS</title>
 </svelte:head>
 
-<div class="flex min-h-screen flex-col bg-base-200">
+<div class="isolate flex min-h-screen flex-col bg-base-200">
 	<header class="navbar sticky top-0 z-40 bg-base-100/90 shadow-sm backdrop-blur">
 		<div class="navbar-start">
 			<div class="dropdown">

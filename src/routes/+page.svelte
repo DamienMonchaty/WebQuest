@@ -25,14 +25,17 @@
 	}
 </script>
 
+<!-- Ciel bleu plein écran avec les avions 3D, derrière tout le contenu de l'accueil -->
+<div class="sky-bg pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+	<PlanesSky options={{ planes: 4, area: 'full', clouds: 12, size: 0.5 }} />
+</div>
+
 {#if !progress.pseudo}
 	<!-- Écran d'accueil : choix du pseudo et de l'avatar -->
-	<div class="hero relative min-h-[70vh] w-full overflow-hidden rounded-box bg-gradient-to-b from-info/25 to-transparent">
-		<PlanesSky options={{ planes: 3, area: 'full', clouds: 7, size: 0.5 }} />
-		<div class="hero-content pointer-events-none relative text-center [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
+	<div class="hero min-h-[70vh]">
+		<div class="hero-content text-center">
 			<div class="max-w-xl">
-				<div class="animate-bounce text-7xl">✈️</div>
-				<h1 class="mt-4 text-5xl font-bold">Bienvenue dans <span class="text-primary">WebQuest</span>&nbsp;!</h1>
+				<h1 class="text-5xl font-bold">Bienvenue dans <span class="text-primary">WebQuest</span>&nbsp;!</h1>
 				<p class="py-6 text-lg">
 					Ici tu vas apprendre à créer tes propres pages web avec le <strong>HTML</strong> et le <strong>CSS</strong>. Des leçons
 					courtes, des missions, des quiz, des XP… et à la fin, <strong>ta propre page</strong> !
@@ -62,9 +65,8 @@
 {:else}
 	<!-- Tableau de bord -->
 	<section class="grid gap-4 md:grid-cols-3">
-		<div class="card relative overflow-hidden bg-gradient-to-br from-primary to-secondary text-primary-content shadow-lg md:col-span-2">
-			<PlanesSky options={{ planes: 2, area: 'right', clouds: 3, size: 0.85, band: 'top' }} />
-			<div class="card-body pointer-events-none relative [&_a]:pointer-events-auto">
+		<div class="card bg-gradient-to-br from-primary to-secondary text-primary-content shadow-lg md:col-span-2">
+			<div class="card-body">
 				<div class="flex items-center gap-4">
 					<div class="text-6xl">{progress.avatar}</div>
 					<div>
@@ -137,8 +139,8 @@
 	<h2 class="mt-8 mb-3 text-2xl font-bold">🏅 Tes badges</h2>
 	<section class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
 		{#each badgeList as b}
-			<div class="card bg-base-100 text-center shadow-sm" class:opacity-40={!b.ok} class:grayscale={!b.ok}>
-				<div class="card-body items-center p-4">
+			<div class="card bg-base-100 text-center shadow-sm">
+				<div class="card-body items-center p-4" class:opacity-40={!b.ok} class:grayscale={!b.ok}>
 					<div class="text-4xl">{b.ok ? b.emoji : '🔒'}</div>
 					<div class="font-bold">{b.name}</div>
 					<div class="text-xs opacity-70">{b.desc}</div>

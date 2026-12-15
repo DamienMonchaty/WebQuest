@@ -81,3 +81,11 @@ h3,
 .animate-pop {
 	animation: pop 0.45s ease-out;
 }
+
+/* Ciel de la page d'accueil (jour / nuit selon le thème) */
+.sky-bg {
+	background: linear-gradient(180deg, #5fb8f5 0%, #9fd6fb 45%, #e3f4ff 100%);
+}
+[data-theme='synthwave'] .sky-bg {
+	background: linear-gradient(180deg, #0b0630 0%, #2a1458 55%, #4b1f6f 100%);
+}

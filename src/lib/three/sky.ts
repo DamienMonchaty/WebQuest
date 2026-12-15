@@ -139,16 +139,14 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 		for (const f of flyers) if (raycaster.intersectObject(f.group, true).length) return f;
 		return null;
 	};
+	// Clic sur un avion = tonneau (sauf si on clique sur un bouton, un lien, un champ…)
 	const onClick = (e: PointerEvent) => {
+		if ((e.target as Element | null)?.closest?.('a, button, input, textarea, select, label, .card')) return;
 		const f = hitPlane(e);
 		if (f && f.trick === 0) f.trick = 0.0001;
 	};
-	const onHover = (e: PointerEvent) => {
-		canvas.style.cursor = hitPlane(e) ? 'pointer' : '';
-	};
-	container.addEventListener('pointermove', onMove);
-	canvas.addEventListener('pointermove', onHover);
-	canvas.addEventListener('pointerdown', onClick);
+	window.addEventListener('pointermove', onMove);
+	window.addEventListener('pointerdown', onClick);
 
 	// Boucle d'animation
 	const clock = new THREE.Clock();
@@ -235,9 +233,8 @@ export function startSky(container: HTMLElement, opts: SkyOptions = {}) {
 		ro.disconnect();
 		io.disconnect();
 		document.removeEventListener('visibilitychange', update);
-		container.removeEventListener('pointermove', onMove);
-		canvas.removeEventListener('pointermove', onHover);
-		canvas.removeEventListener('pointerdown', onClick);
+		window.removeEventListener('pointermove', onMove);
+		window.removeEventListener('pointerdown', onClick);
 		disposeScene(scene);
 		puffGeo.dispose();
 		renderer.dispose();
