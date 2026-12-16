@@ -38,6 +38,24 @@
 		['GitHub Pages', 'Transforme un dépôt avec un index.html en site web'],
 		['git add / commit / push', 'Les 3 commandes du quotidien']
 	];
+	const sql = [
+		['SELECT * FROM aircraft;', 'Tout afficher'],
+		['SELECT name, color FROM aircraft;', 'Choisir des colonnes'],
+		["WHERE type = 'avion'", 'Filtrer (texte entre apostrophes)'],
+		['ORDER BY max_speed DESC', 'Trier du plus grand au plus petit'],
+		['LIMIT 3', 'Garder 3 lignes'],
+		["INSERT INTO aircraft (name) VALUES ('Fusée');", 'Ajouter une ligne'],
+		['JOIN aircraft ON pilot.aircraft_id = aircraft.id', 'Relier deux tables']
+	];
+	const api = [
+		['GET /api/aircraft', 'Lire des données'],
+		['POST /api/aircraft', 'Ajouter des données'],
+		['200 / 404 / 500', 'OK / Introuvable / Erreur du serveur'],
+		["app.get('/api/...', async (req, res) => {...})", 'Créer une route'],
+		["await db.all('SELECT ...')", 'Lire dans la base depuis une route'],
+		['res.json(donnees)', 'Renvoyer la réponse en JSON'],
+		["await fetch('/api/aircraft')", 'Appeler l’API depuis la page']
+	];
 	const selectors = [
 		['p', 'Tous les paragraphes'],
 		['.ma-classe', 'Les éléments avec class="ma-classe"'],
@@ -111,6 +129,33 @@
 				{/each}
 			</tbody>
 		</table>
+	</div>
+</div>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-2">
+	<div class="card bg-base-100 shadow">
+		<div class="card-body">
+			<h2 class="card-title text-2xl">🗄️ SQL</h2>
+			<table class="table table-sm">
+				<tbody>
+					{#each sql as [w, d]}
+						<tr><td><code class="font-mono text-info">{w}</code></td><td>{d}</td></tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<div class="card bg-base-100 shadow">
+		<div class="card-body">
+			<h2 class="card-title text-2xl">🛰️ API</h2>
+			<table class="table table-sm">
+				<tbody>
+					{#each api as [w, d]}
+						<tr><td><code class="font-mono text-success">{w}</code></td><td>{d}</td></tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
 	</div>
 </div>
 

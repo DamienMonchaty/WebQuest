@@ -1,8 +1,12 @@
 import { htmlModule } from './html.ts';
 import { cssModule, projetModule } from './css.ts';
+import { sqlModule, apiModule } from './data.ts';
 import type { Lesson, Module } from './types.ts';
 
-export const modules: Module[] = [htmlModule, cssModule, projetModule];
+export const modules: Module[] = [htmlModule, cssModule, projetModule, sqlModule, apiModule];
+
+/** XP d'une leçon, quel que soit son type de mission */
+export const lessonXp = (l: Lesson) => l.exercise?.xp ?? l.publish?.xp ?? l.sql?.xp ?? l.api?.xp ?? 50;
 
 export const lessonKey = (m: Module | string, l: Lesson | string) =>
 	`${typeof m === 'string' ? m : m.id}/${typeof l === 'string' ? l : l.id}`;

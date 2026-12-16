@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { modules, lessonKey } from '#lib/content/index.ts';
+	import { modules, lessonKey, lessonXp } from '#lib/content/index.ts';
 	import { progress } from '#lib/progress.svelte.ts';
 
 	const mod = $derived(modules.find((m) => m.id === page.params.module));
@@ -36,7 +36,7 @@
 				>
 					<div class="card-body p-4">
 						<h2 class="text-xl font-bold">{l.emoji} {i + 1}. {l.title}</h2>
-						<p class="text-sm opacity-70">⏱️ ~{l.minutes} min · {['', '⭐ Facile', '⭐⭐ Moyen', '🌶️ Bonus'][l.difficulty ?? 1]} · +{l.exercise?.xp ?? l.publish?.xp ?? 50} XP</p>
+						<p class="text-sm opacity-70">⏱️ ~{l.minutes} min · {['', '⭐ Facile', '⭐⭐ Moyen', '🌶️ Bonus'][l.difficulty ?? 1]} · +{lessonXp(l)} XP</p>
 					</div>
 				</a>
 				{#if i < mod.lessons.length - 1}<hr class:bg-success={ok} />{/if}

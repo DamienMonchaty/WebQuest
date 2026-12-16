@@ -8,6 +8,8 @@
 	import Quiz from '#lib/components/Quiz.svelte';
 	import Exercise from '#lib/components/Exercise.svelte';
 	import PublishMission from '#lib/components/PublishMission.svelte';
+	import SqlMission from '#lib/components/SqlMission.svelte';
+	import ApiMission from '#lib/components/ApiMission.svelte';
 
 	const found = $derived(findLesson(page.params.module ?? '', page.params.lecon ?? ''));
 	const key = $derived(found ? lessonKey(found.mod, found.lesson) : '');
@@ -58,6 +60,10 @@
 				<Exercise {lesson} id={key} />
 			{:else if lesson.publish}
 				<PublishMission publish={lesson.publish} id={key} />
+			{:else if lesson.sql}
+				<SqlMission ex={lesson.sql} id={key} />
+			{:else if lesson.api}
+				<ApiMission ex={lesson.api} id={key} />
 			{/if}
 
 			<nav class="flex flex-wrap justify-between gap-2 pt-4">

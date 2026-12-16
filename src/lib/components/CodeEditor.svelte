@@ -1,19 +1,22 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { EditorView, basicSetup } from 'codemirror';
-	import { EditorState } from '@codemirror/state';
+	import { EditorState, Prec } from '@codemirror/state';
 	import { keymap } from '@codemirror/view';
 	import { indentWithTab } from '@codemirror/commands';
 	import { html } from '@codemirror/lang-html';
 	import { css } from '@codemirror/lang-css';
+	import { sql } from '@codemirror/lang-sql';
+	import { javascript } from '@codemirror/lang-javascript';
 	import { oneDark } from '@codemirror/theme-one-dark';
 
 	let {
 		value = $bindable(''),
 		lang = 'html',
 		readonly = false,
-		minHeight = '220px'
-	}: { value?: string; lang?: 'html' | 'css'; readonly?: boolean; minHeight?: string } = $props();
+		minHeight = '220px',
+		onrun
+	}: { value?: string; lang?: 'html' | 'css' | 'sql' | 'js'; readonly?: boolean; minHeight?: string; onrun?: () => void } = $props();
 
 	let el: HTMLDivElement;
 	let view: EditorView | undefined;
@@ -24,8 +27,10 @@
 			parent: el,
 			extensions: [
 				basicSetup,
+				// Ctrl+Entrée = exécuter (prioritaire sur le raccourci de CodeMirror)
+				Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => (onrun ? (onrun(), true) : false) }])),
 				keymap.of([indentWithTab]),
-				lang === 'html' ? html() : css(),
+				lang === 'html' ? html() : lang === 'css' ? css() : lang === 'sql' ? sql() : javascript(),
 				oneDark,
 				EditorView.lineWrapping,
 				EditorState.tabSize.of(2),

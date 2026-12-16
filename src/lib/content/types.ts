@@ -1,3 +1,7 @@
+import type { Database } from 'sql.js';
+import type { RunOutput } from '../sql/engine.ts';
+import type { PageReport, ApiResponse } from '../js/sandbox.ts';
+
 export type CheckCtx = {
 	/** Le document affiché dans l'aperçu */
 	doc: Document;
@@ -63,9 +67,62 @@ export type Lesson = {
 	intro: string;
 	sections: Section[];
 	quiz?: Quiz;
-	/** Une leçon a soit un exercice de code, soit une mission de publication */
+	/** Une leçon a un seul type de mission : HTML/CSS, publication, SQL, JavaScript ou API */
 	exercise?: Exercise;
 	publish?: Publish;
+	sql?: SqlExercise;
+	api?: ApiExercise;
+};
+
+type Mission<Ctx> = {
+	instructions: string;
+	checks: { label: string; test: (c: Ctx) => boolean | Promise<boolean> }[];
+	hints: string[];
+	xp?: number;
+};
+
+/** SQL : on repart d'une base neuve, on exécute le code de l'élève, puis on vérifie */
+export type SqlCtx = {
+	db: Database;
+	sql: string;
+	out: RunOutput;
+	/** Dernier résultat (SELECT) de l'élève */
+	last: RunOutput['results'][number] | undefined;
+	/** Le dernier résultat de l'élève est-il identique à celui de cette requête (sur une base neuve) ? */
+	expect: (query: string, ordered?: boolean) => boolean;
+	/** Lignes d'une requête lancée sur la base de l'élève (après son code) */
+	rows: (query: string) => Record<string, unknown>[];
+	count: (table: string) => number;
+	tableExists: (table: string) => boolean;
+};
+export type SqlExercise = Mission<SqlCtx> & { starter: string; solution: string };
+
+/** API : on démarre le serveur de l'élève sur une base neuve et on lui envoie des requêtes */
+export type ApiCtx = {
+	request: (method: string, url: string, body?: unknown) => Promise<ApiResponse>;
+	db: Database;
+	routes: string[];
+	code: string;
+	/** Requêtes envoyées avec le testeur pendant la leçon */
+	history: { method: string; url: string; status: number }[];
+	/** Page exécutée (mode « fullstack ») */
+	page?: { report: PageReport; doc: Document };
+	html: string;
+	js: string;
+};
+export type ApiExercise = Mission<ApiCtx> & {
+	/** tester : on clique sur des requêtes toutes prêtes ; routes : on complète une route ; fullstack : routes + page */
+	mode: 'tester' | 'routes' | 'fullstack';
+	starterRoutes: string;
+	solutionRoutes: string;
+	starterHtml?: string;
+	starterJs?: string;
+	solutionHtml?: string;
+	solutionJs?: string;
+	/** Boutons de requêtes toutes prêtes dans le testeur */
+	buttons?: { method: string; url: string }[];
+	/** Bouton « Télécharger mon site complet » (pour GitHub Pages) */
+	exportable?: boolean;
 };
 
 export type Module = {
@@ -73,7 +130,7 @@ export type Module = {
 	title: string;
 	emoji: string;
 	/** classes daisyUI pour la couleur du module */
-	color: 'primary' | 'secondary' | 'accent';
+	color: 'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning';
 	description: string;
 	lessons: Lesson[];
 };

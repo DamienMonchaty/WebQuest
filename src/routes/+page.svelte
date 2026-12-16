@@ -120,6 +120,8 @@
 							class:progress-primary={m.color === 'primary'}
 							class:progress-secondary={m.color === 'secondary'}
 							class:progress-accent={m.color === 'accent'}
+							class:progress-info={m.color === 'info'}
+							class:progress-success={m.color === 'success'}
 							value={done}
 							max={m.lessons.length}
 						></progress>
