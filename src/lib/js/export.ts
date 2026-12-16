@@ -7,7 +7,7 @@ const SQLJS = 'https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/';
  * + la base aviation + ses routes d'API. Publié sur GitHub Pages, il marche pour de vrai.
  * (Chaque visiteur a sa propre copie de la base : les ajouts restent dans son navigateur.)
  */
-export function buildSite(opts: { routes: string; html: string; js: string; title?: string }) {
+export function buildSite(opts: { routes: string; html: string; js: string; css?: string; seed?: string; title?: string }) {
 	const esc = (code: string) => code.replace(/<\/script/gi, '<\\/script');
 	return `<!DOCTYPE html>
 <html lang="fr">
@@ -20,8 +20,21 @@ export function buildSite(opts: { routes: string; html: string; js: string; titl
 <script>
 // ===== Mini serveur d'API qui tourne dans la page (fait avec WebQuest) =====
 (function () {
-  var SEED = ${JSON.stringify(AVIATION_SEED)};
+  var SEED = ${JSON.stringify(opts.seed ?? AVIATION_SEED)};
+  // Les ajouts des visiteurs sont gardés dans leur navigateur (la clé change si la base de départ change)
+  var KEY = 'site-db-' + SEED.length + '-' + SEED.split('').reduce(function (h, c) { return (h * 31 + c.charCodeAt(0)) | 0; }, 0);
+  function save(d) {
+    try {
+      var bytes = d.export(), bin = '';
+      for (var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      localStorage.setItem(KEY, btoa(bin));
+    } catch (e) {}
+  }
   var base = initSqlJs({ locateFile: function (f) { return '${SQLJS}' + f; } }).then(function (SQL) {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved) return new SQL.Database(Uint8Array.from(atob(saved), function (c) { return c.charCodeAt(0); }));
+    } catch (e) {}
     var d = new SQL.Database(); d.exec(SEED); return d;
   });
   function rows(d, sql, params) {
@@ -31,7 +44,7 @@ export function buildSite(opts: { routes: string; html: string; js: string; titl
   window.db = {
     all: function (sql, p) { return base.then(function (d) { return rows(d, sql, p); }); },
     get: function (sql, p) { return base.then(function (d) { return rows(d, sql, p)[0] || null; }); },
-    run: function (sql, p) { return base.then(function (d) { d.run(sql, p || []); return { changes: d.getRowsModified(), lastId: rows(d, 'SELECT last_insert_rowid() AS id')[0].id }; }); }
+    run: function (sql, p) { return base.then(function (d) { d.run(sql, p || []); var out = { changes: d.getRowsModified(), lastId: rows(d, 'SELECT last_insert_rowid() AS id')[0].id }; save(d); return out; }); }
   };
   var routes = [];
   function add(method) {
@@ -73,7 +86,7 @@ export function buildSite(opts: { routes: string; html: string; js: string; titl
 ${esc(opts.routes)}
 </script>
 </head>
-<body>
+${opts.css ? `<style>\n${opts.css}\n</style>\n` : ''}<body>
 ${opts.html}
 <!-- ===== Le JavaScript de ma page (script.js) ===== -->
 <script>

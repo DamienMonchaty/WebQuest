@@ -1,4 +1,5 @@
 import type { Module, SqlCtx, ApiCtx } from './types.ts';
+import { KIT_SQL, KIT_ROUTES, KIT_HTML, KIT_CSS, KIT_JS } from './kit.ts';
 
 /** Il ne reste plus de ___ à remplacer */
 const filled = (code: string) => !code.includes('___');
@@ -529,6 +530,89 @@ afficherFlotte();
 					{ label: 'Ta page a un titre', test: (c) => (c.page?.doc.querySelector('h1')?.textContent ?? '').replace(/[✈️\s_]/gu, '').length > 0 }
 				],
 				hints: ["L'adresse de l'API est /api/aircraft → fetch('/api/aircraft')", 'Remplace le ___ du titre par le nom de ta compagnie, par exemple « WebQuest Airlines »']
+			}
+		},
+		{
+			id: 'mon-site',
+			title: 'Projet final : mon site complet',
+			emoji: '🏆',
+			minutes: 45,
+			difficulty: 2,
+			intro:
+				'Le boss final ! Voici un **site complet qui marche déjà** : une base SQLite, une API, et une page avec des filtres et un formulaire. Ta mission : le **personnaliser**, puis le **publier sur GitHub Pages** pour de vrai. 🌍',
+			sections: [
+				{
+					title: 'Ton kit de démarrage',
+					text: `Ton site est fait de 5 fichiers (les onglets de l’éditeur) :
+- \`index.html\` : le contenu de la page
+- \`style.css\` : les couleurs et la mise en forme
+- \`script.js\` : le JavaScript qui appelle ton API avec \`fetch()\`
+- \`database.sql\` : ta base de données (tables \`aircraft\` et \`pilot\`, reliées)
+- \`server.js\` : ton API (les routes)
+Tout est commenté : lis les commentaires, ils t’expliquent chaque partie.`
+				},
+				{
+					title: 'Idées pour le personnaliser',
+					text: `- Change le **nom de ta compagnie** dans \`index.html\`
+- Ajoute **tes appareils et ton pilote** à la fin de \`database.sql\` (enlève les \`--\` devant les exemples)
+- Change les **couleurs** et la **police** dans \`style.css\`
+- Essaie le **formulaire** et les **boutons de filtre** dans l’aperçu !
+Si quelque chose casse, pas de panique : regarde la console, ou clique sur ↺ Recommencer.`
+				},
+				{
+					title: 'Le mettre en ligne',
+					text: `1. Clique sur **💾 Télécharger mon site complet** : tu obtiens un seul fichier \`index.html\` qui contient tout.
+2. Sur GitHub, crée un nouveau dépôt (par exemple \`ma-compagnie\`), coche **Public**.
+3. **Add file → Upload files**, glisse ton \`index.html\`, puis **Commit changes**.
+4. **Settings → Pages** : choisis **Deploy from a branch**, branche **main**, dossier **/ (root)**, puis **Save**.
+5. Une minute plus tard, ton site est en ligne ! (Même méthode que dans la leçon « Mettre ma page en ligne ».)
+Les appareils ajoutés par un visiteur avec le formulaire restent enregistrés **dans son navigateur**. Pour qu’ils soient visibles par tout le monde, il faudrait un vrai serveur : c’est le niveau suivant 😉`
+				}
+			],
+			api: {
+				mode: 'fullstack',
+				exportable: true,
+				xp: 150,
+				instructions:
+					'Personnalise ton site (titre, appareils, couleurs…), vérifie qu’il marche dans l’aperçu, puis télécharge-le pour le publier sur GitHub Pages.',
+				starterSql: KIT_SQL,
+				solutionSql: KIT_SQL.replace("-- INSERT INTO aircraft", 'INSERT INTO aircraft').replace('-- INSERT INTO pilot', 'INSERT INTO pilot'),
+				starterCss: KIT_CSS,
+				starterRoutes: KIT_ROUTES,
+				solutionRoutes: KIT_ROUTES,
+				starterHtml: KIT_HTML,
+				solutionHtml: KIT_HTML.replace('Ma compagnie aérienne', 'WebQuest Airlines'),
+				starterJs: KIT_JS,
+				solutionJs: KIT_JS,
+				checks: [
+					{
+						label: 'Tu as donné un nom à ta compagnie (le titre h1)',
+						test: (c) => {
+							const t = c.page?.doc.querySelector('h1')?.textContent ?? '';
+							return t.trim().length > 2 && !t.includes('Ma compagnie aérienne');
+						}
+					},
+					{ label: 'Tu as ajouté au moins un appareil dans database.sql', test: (c) => Number(c.db.exec('SELECT COUNT(*) FROM aircraft')[0]?.values[0][0]) >= 7 },
+					{
+						label: 'Ta page affiche toute ta flotte depuis ton API',
+						test: (c) => {
+							const names = (c.db.exec('SELECT name FROM aircraft')[0]?.values ?? []).map((r) => String(r[0]));
+							const text = c.page?.doc.body.textContent ?? '';
+							return names.length > 0 && names.every((n) => text.includes(n));
+						}
+					},
+					{ label: 'Les équipages s’affichent (la liaison pilot ↔ aircraft)', test: (c) => (c.page?.doc.querySelectorAll('#equipages li').length ?? 0) >= 1 },
+					{
+						label: 'Ton API sait ajouter un appareil (POST /api/aircraft)',
+						test: async (c) => (await c.request('POST', '/api/aircraft', { name: 'Test', type: 'avion' })).status === 201
+					},
+					{ label: 'Tu as téléchargé ton site complet 💾', test: (c) => c.downloaded }
+				],
+				hints: [
+					"Pour le titre : dans index.html, remplace « Ma compagnie aérienne » par le nom de ta compagnie",
+					"Pour ajouter un appareil : à la fin de database.sql, enlève les -- devant la ligne INSERT INTO aircraft…",
+					'Le téléchargement : clique sur le bouton 💾 Télécharger mon site complet, en bas à droite'
+				]
 			}
 		}
 	]

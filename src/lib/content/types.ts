@@ -109,6 +109,8 @@ export type ApiCtx = {
 	page?: { report: PageReport; doc: Document };
 	html: string;
 	js: string;
+	/** Le site complet a été téléchargé (bouton 💾) */
+	downloaded: boolean;
 };
 export type ApiExercise = Mission<ApiCtx> & {
 	/** tester : on clique sur des requêtes toutes prêtes ; routes : on complète une route ; fullstack : routes + page */
@@ -123,6 +125,11 @@ export type ApiExercise = Mission<ApiCtx> & {
 	buttons?: { method: string; url: string }[];
 	/** Bouton « Télécharger mon site complet » (pour GitHub Pages) */
 	exportable?: boolean;
+	/** Projet : la base de départ est modifiable (onglet database.sql) */
+	starterSql?: string;
+	solutionSql?: string;
+	/** Projet : feuille de style à part (onglet style.css) */
+	starterCss?: string;
 };
 
 export type Module = {

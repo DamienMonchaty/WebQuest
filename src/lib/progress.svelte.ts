@@ -26,7 +26,7 @@ export const LEVELS = [
 	{ xp: 1000, name: 'Magicien·ne du CSS', emoji: '🪄' },
 	{ xp: 1500, name: 'Légende du Web', emoji: '🏆' },
 	{ xp: 1850, name: 'Dompteur·se de données', emoji: '🗄️' },
-	{ xp: 2200, name: 'Architecte du Web', emoji: '🛰️' }
+	{ xp: 2300, name: 'Architecte du Web', emoji: '🛰️' }
 ];
 
 export const AVATARS = ['🦊', '🐱', '🐼', '🦄', '🐸', '🐙', '🤖', '👾', '🐲', '🦖', '🐧', '🦁'];

@@ -21,8 +21,22 @@
 	// svelte-ignore state_referenced_locally
 	let js = $state(saved?.js ?? ex.starterJs ?? '');
 	// svelte-ignore state_referenced_locally
+	let seed = $state(saved?.sql ?? ex.starterSql ?? '');
+	// svelte-ignore state_referenced_locally
+	let css = $state(saved?.css ?? ex.starterCss ?? '');
+	// svelte-ignore state_referenced_locally
 	const mode = ex.mode;
-	let tab = $state<'routes' | 'html' | 'js'>(mode === 'fullstack' ? 'js' : 'routes');
+	// svelte-ignore state_referenced_locally
+	const hasSql = ex.starterSql !== undefined;
+	// svelte-ignore state_referenced_locally
+	const hasCss = ex.starterCss !== undefined;
+	// svelte-ignore state_referenced_locally
+	let downloaded = $state(saved?.downloaded === '1');
+	type Tab = 'routes' | 'html' | 'js' | 'sql' | 'css';
+	let tab = $state<Tab>(mode === 'fullstack' ? (hasSql ? 'html' : 'js') : 'routes');
+	let seedError = $state('');
+	/** La page + sa feuille de style */
+	const pageHtml = () => (hasCss ? `${html}\n<style>\n${css}\n</style>` : html);
 
 	let db: Database | null = null;
 	let server: ApiServer | null = null;
@@ -41,6 +55,19 @@
 	let frame: HTMLIFrameElement | undefined = $state();
 	let runner: PageRunner | null = null;
 
+	/** La base : celle de l'élève (database.sql) ou la base aviation */
+	async function makeDb() {
+		if (!hasSql) return createDb();
+		try {
+			const d = await createDb(seed);
+			seedError = '';
+			return d;
+		} catch (e) {
+			seedError = 'Erreur dans database.sql : ' + (e as Error).message;
+			return createDb('');
+		}
+	}
+
 	async function startServer() {
 		if (!server) return;
 		const r = await server.start(routes);
@@ -50,13 +77,13 @@
 	async function runPage() {
 		if (!runner || !server) return;
 		pageLogs = [];
-		await runner.run({ html, js, api: server, onLog: (l) => (pageLogs = [...pageLogs, l]) });
+		await runner.run({ html: pageHtml(), js, api: server, onLog: (l) => (pageLogs = [...pageLogs, l]) });
 	}
 
 	onMount(() => {
 		let alive = true;
 		(async () => {
-			db = await createDb();
+			db = await makeDb();
 			if (!alive) return;
 			server = new ApiServer(db);
 			server.onLog = (l) => (serverLogs = [...serverLogs, l]);
@@ -77,8 +104,9 @@
 	// Redémarrage automatique du serveur (et de la page) quand on modifie le code
 	let t: ReturnType<typeof setTimeout>;
 	let first = true;
+	let lastSeed = '';
 	$effect(() => {
-		const code = { routes, html, js };
+		const code: Record<string, string> = { routes, html, js, sql: seed, css, downloaded: downloaded ? '1' : '' };
 		if (first) {
 			first = false;
 			return;
@@ -86,6 +114,13 @@
 		clearTimeout(t);
 		t = setTimeout(async () => {
 			progress.saveCode(id, code);
+			if (hasSql && server && code.sql !== lastSeed) {
+				lastSeed = code.sql;
+				const old = db;
+				db = await makeDb();
+				server.db = db;
+				old?.close();
+			}
 			await startServer();
 			if (mode === 'fullstack') runPage();
 		}, 800);
@@ -107,7 +142,7 @@
 	const statusText: Record<number, string> = { 200: 'OK', 201: 'Créé', 400: 'Mauvaise demande', 404: 'Introuvable', 405: 'Méthode refusée', 500: 'Erreur du serveur', 504: 'Pas de réponse' };
 
 	async function verify() {
-		const fresh = await createDb();
+		const fresh = hasSql ? await createDb(seed) : await createDb();
 		const srv = new ApiServer(fresh);
 		const hidden = document.createElement('iframe');
 		hidden.style.display = 'none';
@@ -117,7 +152,7 @@
 			if (mode === 'fullstack') {
 				document.body.appendChild(hidden);
 				const r = new PageRunner(hidden);
-				const report: PageReport = await r.run({ html, js, api: srv });
+				const report: PageReport = await r.run({ html: pageHtml(), js, api: srv });
 				r.stop();
 				page = { report, doc: new DOMParser().parseFromString(`<body>${report.html}</body>`, 'text/html') };
 			}
@@ -129,7 +164,8 @@
 				history,
 				page,
 				html,
-				js
+				js,
+				downloaded
 			};
 			const results: boolean[] = [];
 			for (const c of ex.checks) {
@@ -158,12 +194,16 @@
 	onsolution={() => {
 		routes = ex.solutionRoutes;
 		if (ex.solutionHtml !== undefined) html = ex.solutionHtml;
+		if (ex.starterSql !== undefined) seed = ex.solutionSql ?? ex.starterSql;
 		if (ex.solutionJs !== undefined) js = ex.solutionJs;
 	}}
 	onreset={() => {
 		routes = ex.starterRoutes;
 		html = ex.starterHtml ?? '';
 		js = ex.starterJs ?? '';
+		seed = ex.starterSql ?? '';
+		css = ex.starterCss ?? '';
+		downloaded = false;
 		history = [];
 		response = null;
 		progress.clearCode(id);
@@ -175,7 +215,12 @@
 			<div class="flex min-h-[300px] flex-col">
 				<div class="flex items-center justify-between rounded-t-box bg-neutral px-2 py-1.5 text-neutral-content">
 					<div role="tablist" class="flex flex-wrap gap-1">
-						{#if mode === 'fullstack'}
+						{#if hasSql}
+							<button role="tab" class="btn btn-sm border-none" class:btn-primary={tab === 'html'} class:btn-ghost={tab !== 'html'} class:text-neutral-content={tab !== 'html'} onclick={() => (tab = 'html')}>📄 index.html</button>
+							<button role="tab" class="btn btn-sm border-none" class:btn-primary={tab === 'css'} class:btn-ghost={tab !== 'css'} class:text-neutral-content={tab !== 'css'} onclick={() => (tab = 'css')}>🎨 style.css</button>
+							<button role="tab" class="btn btn-sm border-none" class:btn-primary={tab === 'js'} class:btn-ghost={tab !== 'js'} class:text-neutral-content={tab !== 'js'} onclick={() => (tab = 'js')}>⚡ script.js</button>
+							<button role="tab" class="btn btn-sm border-none" class:btn-primary={tab === 'sql'} class:btn-ghost={tab !== 'sql'} class:text-neutral-content={tab !== 'sql'} onclick={() => (tab = 'sql')}>🗄️ database.sql</button>
+						{:else if mode === 'fullstack'}
 							<button role="tab" class="btn btn-sm border-none" class:btn-primary={tab === 'js'} class:btn-ghost={tab !== 'js'} class:text-neutral-content={tab !== 'js'} onclick={() => (tab = 'js')}>⚡ script.js</button>
 							<button role="tab" class="btn btn-sm border-none" class:btn-primary={tab === 'html'} class:btn-ghost={tab !== 'html'} class:text-neutral-content={tab !== 'html'} onclick={() => (tab = 'html')}>📄 index.html</button>
 						{/if}
@@ -192,6 +237,13 @@
 					<div class="flex-1" class:hidden={tab !== 'js'}><CodeEditor bind:value={js} lang="js" minHeight="280px" /></div>
 					<div class="flex-1" class:hidden={tab !== 'html'}><CodeEditor bind:value={html} lang="html" minHeight="280px" /></div>
 				{/if}
+				{#if hasCss}
+					<div class="flex-1" class:hidden={tab !== 'css'}><CodeEditor bind:value={css} lang="css" minHeight="280px" /></div>
+				{/if}
+				{#if hasSql}
+					<div class="flex-1" class:hidden={tab !== 'sql'}><CodeEditor bind:value={seed} lang="sql" minHeight="280px" /></div>
+				{/if}
+				{#if seedError}<div class="alert alert-error mt-2 text-sm"><span>❌ {seedError}</span></div>{/if}
 				{#if status && !status.ok}
 					{#each status.errors as e}<div class="alert alert-error mt-2 text-sm"><span>❌ {e}</span></div>{/each}
 				{:else if status && mode !== 'fullstack'}
@@ -249,7 +301,13 @@
 	{/snippet}
 	{#snippet tools()}
 		{#if ex.exportable}
-			<button class="btn btn-secondary" onclick={() => downloadSite({ routes, html, js, title: 'Ma flotte' })}>💾 Télécharger mon site complet</button>
+			<button
+				class="btn btn-secondary"
+				onclick={() => {
+					downloadSite({ routes, html, js, css: hasCss ? css : undefined, seed: hasSql ? seed : undefined, title: 'Mon site' });
+					downloaded = true;
+				}}>💾 Télécharger mon site complet</button
+			>
 		{/if}
 	{/snippet}
 </MissionShell>

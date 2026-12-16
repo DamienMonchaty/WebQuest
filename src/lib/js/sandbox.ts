@@ -122,7 +122,8 @@ export class PageRunner {
 	private token = '';
 	private listener?: (e: MessageEvent) => void;
 	constructor(private iframe: HTMLIFrameElement) {
-		iframe.setAttribute('sandbox', 'allow-scripts');
+		// allow-forms : sinon le navigateur bloque les formulaires avant même l'événement « submit »
+		iframe.setAttribute('sandbox', 'allow-scripts allow-forms');
 	}
 
 	run(opts: { html: string; js: string; test?: string; api?: ApiServer | null; onLog?: (l: LogLine) => void }): Promise<PageReport> {

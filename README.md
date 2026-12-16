@@ -12,7 +12,7 @@ Construite avec **SvelteKit**, **Tailwind CSS** et **daisyUI**. L’éditeur de 
 | 🦴 HTML : le squelette (12) | balises, titres et textes, mise en forme (mark, del, sup…), emojis et commentaires, listes, liens, images, images cliquables et légendes, structure d’une page, tableaux, formulaires, zones de page |
 | 🎨 CSS : le style (12) | syntaxe, couleurs, texte, polices (dont Google Fonts), images et filtres, fonds et dégradés, classes et id, liens et listes, modèle de boîte, coins arrondis et ombres, survol et transitions, 🌶️ bonus Flexbox |
 | 🗄️ SQL (5 + 1 bonus) | base SQLite dans le navigateur avec deux tables reliées `aircraft` ↔ `pilot` : SELECT, WHERE, ORDER BY, INSERT, JOIN (textes à trous) |
-| 🛰️ API (4) | testeur d’API, routes GET qui interrogent la base, page qui affiche les données avec `fetch()`, export d’un site complet qui marche sur GitHub Pages |
+| 🛰️ API (4 + projet final) | testeur d’API, routes GET qui interrogent la base, page qui affiche les données avec `fetch()`, puis **projet final** : un kit de site complet (database.sql, server.js, index.html, style.css, script.js) à personnaliser et à publier sur GitHub Pages en un seul `index.html` |
 | 🏆 Projet final (2) | « Ma page fan » : une page complète sur le sujet de son choix, puis « Mettre ma page en ligne » : Git et GitHub expliqués simplement, et publication de sa page sur GitHub Pages par l’élève lui-même |
 
 Chaque leçon contient :
