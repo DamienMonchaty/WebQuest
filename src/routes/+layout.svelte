@@ -52,6 +52,8 @@
 					<li><a href={resolve('/')}>🏠 Accueil</a></li>
 					<li><a href={resolve('/cours/[module]', { module: 'html' })}>🦴 HTML</a></li>
 					<li><a href={resolve('/cours/[module]', { module: 'css' })}>🎨 CSS</a></li>
+					<li><a href={resolve('/cours/[module]', { module: 'sql' })}>🗄️ SQL</a></li>
+					<li><a href={resolve('/cours/[module]', { module: 'api' })}>🛰️ API</a></li>
 					<li><a href={resolve('/cours/[module]', { module: 'projet' })}>🏆 Projet</a></li>
 					<li><a href={resolve('/bac-a-sable')}>🧪 Bac à sable</a></li>
 					<li><a href={resolve('/memo')}>📒 Mémo</a></li>
@@ -63,6 +65,8 @@
 			<ul class="menu menu-horizontal gap-1 font-bold">
 				<li><a href={resolve('/cours/[module]', { module: 'html' })}>🦴 HTML</a></li>
 				<li><a href={resolve('/cours/[module]', { module: 'css' })}>🎨 CSS</a></li>
+				<li><a href={resolve('/cours/[module]', { module: 'sql' })}>🗄️ SQL</a></li>
+				<li><a href={resolve('/cours/[module]', { module: 'api' })}>🛰️ API</a></li>
 				<li><a href={resolve('/cours/[module]', { module: 'projet' })}>🏆 Projet</a></li>
 				<li><a href={resolve('/bac-a-sable')}>🧪 Bac à sable</a></li>
 				<li><a href={resolve('/memo')}>📒 Mémo</a></li>

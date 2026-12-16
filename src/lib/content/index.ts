@@ -1,9 +1,16 @@
 import { htmlModule } from './html.ts';
 import { cssModule, projetModule } from './css.ts';
-import { sqlModule, apiModule } from './data.ts';
+import { sqlModule, apiModule, monSiteLesson } from './data.ts';
 import type { Lesson, Module } from './types.ts';
 
-export const modules: Module[] = [htmlModule, cssModule, projetModule, sqlModule, apiModule];
+/** Le projet final arrive en dernier : page fan, publication, puis site complet avec API + SQLite */
+const projet: Module = {
+	...projetModule,
+	description: 'Crée ta page fan, publie-la sur Internet, puis construis ton site complet avec une API et une base de données !',
+	lessons: [...projetModule.lessons, monSiteLesson]
+};
+
+export const modules: Module[] = [htmlModule, cssModule, sqlModule, apiModule, projet];
 
 /** XP d'une leçon, quel que soit son type de mission */
 export const lessonXp = (l: Lesson) => l.exercise?.xp ?? l.publish?.xp ?? l.sql?.xp ?? l.api?.xp ?? 50;

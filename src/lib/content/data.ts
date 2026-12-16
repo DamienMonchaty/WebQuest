@@ -1,4 +1,4 @@
-import type { Module, SqlCtx, ApiCtx } from './types.ts';
+import type { Module, Lesson, SqlCtx, ApiCtx } from './types.ts';
 import { KIT_SQL, KIT_ROUTES, KIT_HTML, KIT_CSS, KIT_JS } from './kit.ts';
 
 /** Il ne reste plus de ___ à remplacer */
@@ -531,8 +531,13 @@ afficherFlotte();
 				],
 				hints: ["L'adresse de l'API est /api/aircraft → fetch('/api/aircraft')", 'Remplace le ___ du titre par le nom de ta compagnie, par exemple « WebQuest Airlines »']
 			}
-		},
-		{
+		}
+
+	]
+};
+
+/** Le projet final « site complet » : rangé dans le module Projet */
+export const monSiteLesson: Lesson = {
 			id: 'mon-site',
 			title: 'Projet final : mon site complet',
 			emoji: '🏆',
@@ -614,6 +619,4 @@ Les appareils ajoutés par un visiteur avec le formulaire restent enregistrés *
 					'Le téléchargement : clique sur le bouton 💾 Télécharger mon site complet, en bas à droite'
 				]
 			}
-		}
-	]
-};
+		};
